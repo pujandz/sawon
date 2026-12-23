@@ -103,6 +103,7 @@ export function SoundButton() {
           <path d="M2 6 H5 L9 2.5 V13.5 L5 10 H2 Z" />
           <path className="w1" d="M12 5.5 Q14 8 12 10.5" />
           <path className="w2" d="M14.5 3.5 Q18 8 14.5 12.5" />
+          <path className="wx" d="M12.5 5.5 L17.5 10.5 M17.5 5.5 L12.5 10.5" />
         </svg>
         <span className="snd-l">
           {"SOUND"}

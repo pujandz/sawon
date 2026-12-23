@@ -54,7 +54,7 @@ h3.lead,h2.lead{font-weight:inherit;margin-top:0}
 .fx .line{grid-template-columns:9.5em minmax(0,1fr)}
 .fx .line:nth-child(2){border-top:0}
 .fx .line b{font-weight:500}
-@media(max-width:780px){.pg .case-t{grid-column:1 / -1}.fx-h{grid-template-columns:1fr}.fx-h img{max-width:260px}.fx section{grid-template-columns:1fr}.fx section > :not(h2){grid-column:1}.fx section h2{grid-row:auto;margin-bottom:8px}.fx .line{grid-template-columns:1fr;gap:2px}}
+@media(max-width:780px){.pg .case-t{grid-column:1 / -1}.fx-h{grid-template-columns:1fr}.fx-h img{max-width:none}.fx section{grid-template-columns:1fr}.fx section > :not(h2){grid-column:1}.fx section h2{grid-row:auto;margin-bottom:8px}.fx .line{grid-template-columns:1fr;gap:2px}}
 @media(max-width:780px){.pg .bar nav a{display:inline-block!important}.pg .bar nav{display:flex;align-items:center;gap:14px}}
 @media(max-width:430px){.pg .bar nav{gap:11px;letter-spacing:.02em}}
 
@@ -95,3 +95,65 @@ h3.lead,h2.lead{font-weight:inherit;margin-top:0}
 /* three case numbers share a phone's width: values like 20,000+ must fit a third of it */
 @media(max-width:700px){.case-nums .case-n{font-size:clamp(18px,6vw,40px)!important}}
 @media(max-width:350px){.case-h{font-size:35px!important}}
+
+/* a heading line slides in behind a mask: the mask leaves room for the tails of g and y */
+.split-line-mask{padding-bottom:.26em;margin-bottom:-.26em}
+main h1,main h3.lead{display:flow-root}
+.reg-w{grid-column:2 / span 8}
+.snd.on .wx{display:none}
+
+/* ---------- phones ---------- */
+@media(max-width:780px){
+  /* everything keeps the same 16px edge on both sides */
+  .cluster{padding-right:0}
+  .reg-w{grid-column:1 / -1}
+  .bar .snd{margin-right:0;padding:4px 0 4px 2px}
+  .case-cols p{max-width:none}
+  .pass-hint{text-wrap:balance}
+
+  /* a finger needs about 44px: the marks keep their size, the area around them reacts */
+  .bar .brand,.bar nav > a,.bar .menu-t,.bar .snd{position:relative}
+  .bar .brand::before,.bar nav > a::before,.bar .menu-t::before,.bar .snd::before{content:"";position:absolute;inset:-14px -4px}
+  .bar .brand::before{inset:-14px -16px}
+  .bar .snd::before{inset:-14px -14px -14px -2px}
+  .links a{padding:9px 11px}
+  .foot .fcols div{gap:2px}
+  .foot .fcols a{padding:8px 0}
+  .fx .ul{display:inline-block;padding:4px 0}
+
+  .crumb a,.foot .sheet a{position:relative}
+  .crumb a::before,.foot .sheet a::before{content:"";position:absolute;inset:-12px -5px}
+  .foot > .sheet{row-gap:18px}
+  .copy{padding-block:8px}
+  .of-d summary{padding-block:10px}
+  .fx .ul{padding:7px 0}
+
+  /* the main button takes a full row, the other two share the next */
+  .hero-cta{display:grid;grid-template-columns:1fr 1fr}
+  .hero-cta a{padding:10px;text-align:center}
+  .hero-cta a:first-child{grid-column:1 / -1}
+  .qc-c .cta,.case-foot .cta{margin-top:10px}
+  .pg .bar nav{gap:12px!important}
+
+  /* tighter letters keep short captions on one line */
+  .hero-st{letter-spacing:-.02em;padding-inline:10px;gap:8px}
+  .cvd-art{grid-template-columns:92px minmax(0,1fr)}
+  .cvd-cmd{letter-spacing:0;font-size:min(8px,2.3vw)}
+  .exp .xl em,.cvd-r,.aw-l em{letter-spacing:.03em}
+
+  /* iPhones zoom the page when a field with smaller text is tapped */
+  input,textarea,select{font-size:16px!important}
+
+  /* captions: larger and darker, for reading outdoors */
+  .pass .pass-f,.pn-r2,.xg,.exp .xl em,.job .c,.aw-l em,.cvd-r,.wd-c span,.wd-c b,.wd-c em{font-size:11px}
+  .case-nums .mk{font-size:10px!important}
+  .pn-r2,.pass .pass-f b,.pass-hint .ph-a,.xg,.exp .xg,.exp .xl em,.exp-f > span,.sh,.stp-g b,.foot .fcols b,.ach-c,.vl-head .ach-c,.job .c,.aw-l em{opacity:.9}
+  .stp-g b{opacity:.85}
+}
+@media(max-width:380px){.bar .sheet{font-size:10.5px!important}}
+@media(max-width:340px){.bar .sheet{font-size:10px!important}}
+/* a phone on its side */
+@media(min-width:781px) and (max-width:1000px){.reg-w{grid-column:4 / -1}}
+
+/* the case strips are drawn 2:1, so the frame is too */
+.wd-c i{aspect-ratio:2/1!important;height:auto!important}

@@ -18,10 +18,10 @@ export default function Home() {
       <Header />
       <main id="top">
         <Hero /><Rule />
+        <Legend /><Rule />
         <Services />
         <Work />
         <Credentials /><Rule />
-        <Legend /><Rule />
         <Recommendations />
         <About /><Rule />
         <Process /><Rule />

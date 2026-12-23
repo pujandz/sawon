@@ -19,7 +19,7 @@ export function headlines(root: ParentNode, selector = 'main h3.lead') {
   if (reduced()) return;
   document.fonts.ready.then(() => root.querySelectorAll<HTMLElement>(selector).forEach((el) => {
     const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-    gsap.from(split.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onComplete: () => split.revert() });
+    gsap.from(split.lines, { yPercent: 140, duration: 1.1, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onComplete: () => split.revert() });
   }));
 }
 

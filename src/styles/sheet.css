@@ -1133,8 +1133,8 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 @media(max-width:780px){.snd{margin-right:8px}}
 /* ---------- what I do: each claim opens its proof underneath: two cases where it was done ---------- */
 .line.wd{grid-template-columns:3.6em minmax(0,1fr);cursor:pointer}
-.wd-b > span:first-child::after{content:" +";opacity:.45}
-.line.wd.wdo .wd-b > span:first-child::after{content:" −";opacity:1}
+.wd-b > span:first-child::after{content:"\a0+";opacity:.45}
+.line.wd.wdo .wd-b > span:first-child::after{content:"\a0−";opacity:1}
 .wd-b{min-width:0}
 .wd-h{font-size:9px;letter-spacing:.14em;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s}
 .line.wd.wdo .wd-h{opacity:.5;max-height:20px;margin-top:10px}

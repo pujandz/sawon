@@ -28,7 +28,7 @@ export const me = {
 
 export const hero = {
   intro: 'I’m Sawon Saha, an SEO and AEO specialist in Dhaka, Bangladesh, and SEO Team Lead at Algomindz. I help businesses get found in Google Search and cited in AI answers such as Google AI Overviews, ChatGPT and Perplexity. The work covers technical SEO, content, links and local search, for clients in Bangladesh and abroad.',
-  status: 'Available for projects · Dhaka / remote',
+  status: 'Available for projects · Dhaka / remote',
   pass: [['BASE', 'DHAKA, GMT+6'], ['FIELD', 'GOOGLE, AI ANSWERS'], ['LEAD', 'SEO TEAM, ALGOMINDZ'], ['CERT', 'GOOGLE, SEMRUSH, COURSERA']],
   experience: ([
     { group: 'NOW' },

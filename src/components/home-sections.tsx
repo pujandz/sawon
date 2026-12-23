@@ -276,7 +276,7 @@ export function Process() {
     <section className="field" id="process">
       <div className="sheet grid">
         <Side n="07" label="PROCESS" />
-        <div className="reg" style={{ gridColumn: '2 / span 8' }}>
+        <div className="reg reg-w">
           <h3 className="lead" style={{ marginBottom: 16 }}>{work.lead.map((l, i) => <Fragment key={l}>{i > 0 && <br />}{l}</Fragment>)}</h3>
           <p className="body" style={{ maxWidth: '54ch' }}>{work.body}</p>
           <ProcessFlow />
