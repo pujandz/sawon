@@ -6,7 +6,7 @@ import { BriefForm } from './brief-form';
 import { BoltIn, BoltOut, CvStamp, InkFilter, LegendCards, PassStamp, PassStrap, PreRegister, PreStamp, ProcessFlow, ReceiptSlot, SoundButton } from './drawings';
 import { RubPortrait } from './portrait';
 import { SearchStack } from './search-stack';
-import { Arrow, Barcode, Icon, Side } from './ui';
+import { Arrow, Barcode, Icon, Side, TextBarcode } from './ui';
 
 const Rule = () => <hr className="rule" />;
 
@@ -68,7 +68,7 @@ function SearchPass() {
           {hero.pass.map(([k, v]) => <Fragment key={k}><b>{k} </b><span>{v}</span></Fragment>)}
         </figcaption>
         <div className="pass-hint mk"><span className="ph-a">◍ RUB THE PHOTO: THE INK IS HEAT-SENSITIVE</span><span className="ph-b">✳ CLICK AND HOLD: LABEL GUN</span></div>
-        <div className="pass-bc"><Barcode code="SS-0001" /></div>
+        <div className="pass-bc mk"><TextBarcode text="sawonsaha.com" /><span>SAWONSAHA.COM</span></div>
         <div className="pass-stamp" aria-hidden="true"><PassStamp /></div>
       </div>
     </figure>

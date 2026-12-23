@@ -197,3 +197,7 @@ main h1,main h3.lead{display:flow-root}
 .talk-f dd{margin:0}
 .talk .cta{margin-top:14px}
 @media(max-width:600px),(min-width:781px) and (max-width:1000px){.talk{grid-template-columns:1fr}.talk-b{margin-top:16px}}
+
+/* ---------- the barcode on the Search Pass holds the address of the site ---------- */
+.pass-bc{text-align:center}
+.pass-bc span{display:block;margin-top:5px;font-size:10px;letter-spacing:.3em;margin-right:-.3em}

@@ -1795,7 +1795,6 @@ export function startSheet(opts){
   (function(){
     var pass = document.getElementById('pass'); if(!pass) return;
     var card = pass.querySelector('.pass-card'), box = pass.querySelector('.op-v');
-    if(window.__bc) window.__bc(pass.querySelector('.pass-bc svg'), 'SS-0001');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, hold = 0, done = false;
     function stamp(){ if(done) return; done = true; pass.classList.add('ok'); if(window.__ach) __ach('face'); }
     box.addEventListener('pointermove', function(e){
