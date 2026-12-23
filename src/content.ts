@@ -9,6 +9,9 @@ export const site = {
   ogTitle: 'Sawon Saha: SEO / AEO Enthusiast',
   ogDescription: 'Found in Google, quoted in AI answers. Fifteen case studies with the numbers, and plain answers about SEO and AEO.',
   updated: '2026-12-23',
+  // Google Tag Manager container and the Search Console ownership code
+  tagManager: 'GTM-WHFL9DR9',
+  searchConsole: 'n9-hKGhx_giLcv8EKyVcqMwDcsWQxrxZ80C7dJFVf1g',
 };
 
 export const me = {

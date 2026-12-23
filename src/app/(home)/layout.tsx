@@ -1,6 +1,7 @@
 import '@/styles/globals.css';
 import type { Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { GoogleTag } from '@/components/google-tag';
 import { boot } from '@/lib/boot';
 
 export const viewport: Viewport = { themeColor: '#D52D29' };
@@ -12,6 +13,7 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <GoogleTag />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
