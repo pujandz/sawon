@@ -201,3 +201,12 @@ main h1,main h3.lead{display:flow-root}
 /* ---------- the barcode on the Search Pass holds the address of the site ---------- */
 .pass-bc{text-align:center}
 .pass-bc span{display:block;margin-top:5px;font-size:10px;letter-spacing:.3em;margin-right:-.3em}
+
+/* ---------- client logos in the list of cases ---------- */
+.job{grid-template-columns:3.6em 96px minmax(0,1fr) auto}
+.job .th{width:96px;height:64px}
+.job .th-l{display:flex;align-items:center;justify-content:center;padding:7px 8px;background:#F5F3EE;border-color:#F5F3EE}
+.job .th-l img{display:block;width:100%;height:100%;object-fit:contain}
+/* a pale logo reads better on the case's own colour */
+.job .th-ink{background:var(--case-ink);border-color:rgba(237,235,229,.55)}
+@media(max-width:620px){.job{grid-template-columns:2.7em 84px minmax(0,1fr);column-gap:10px}.job .th{width:84px;height:56px}.job .th-l{padding:6px 7px}}

@@ -68,7 +68,7 @@ type Chart = { title: string; alt: string; caption?: string } & (
   | { kind: 'counts'; rows: { n: number; l: string; t: string }[] }
 );
 export type CaseStudy = {
-  slug: string; ref: string; ink: string; inkName: string; mark: string; flagship: boolean;
+  slug: string; /** The client's logo in public/media/brands. Left out when the case does not name the client. */ logo?: string; ref: string; ink: string; inkName: string; mark: string; flagship: boolean;
   name: string; h: string[]; kicker: string; res: string; cat: string; time: string; fact: string;
   seo: { title: string; description: string; about: string[] };
   intro: string; spec: [string, string][]; challenge: string; approach: string; result: string;
@@ -78,7 +78,7 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
-    slug: 'rangs-emart-ecommerce-seo', ref: 'RNG-EC', ink: '#1F3F7A', inkName: 'NAVY', mark: 'm-3d', flagship: true,
+    slug: 'rangs-emart-ecommerce-seo', logo: 'rangs-emart.png', ref: 'RNG-EC', ink: '#1F3F7A', inkName: 'NAVY', mark: 'm-3d', flagship: true,
     name: 'Rangs eMart', h: ['Rangs', 'eMart'], kicker: 'E-COMMERCE SEO + AEO · ELECTRONICS',
     res: '+546% organic sales in 6 months', cat: 'E-COMMERCE · 6 MONTHS', time: '6 months', fact: '39K TO 112K VISITORS',
     seo: { title: 'E-Commerce SEO Case Study: Rangs eMart, +546% Sales', description: 'Rangs eMart grew organic sales 546% and monthly organic visitors from 39,446 to 112,140 in six months. See the technical, category and AEO work.', about: ['E-commerce SEO', 'Answer engine optimization', 'Website migration', 'Conversion tracking'] },
@@ -94,7 +94,7 @@ export const cases: CaseStudy[] = [
       steps: ['TECHNICAL', 'CATEGORIES', 'BLOG + AEO', 'TRACKING'] },
   },
   {
-    slug: 'truck-lagbe-seo-aeo', ref: 'TRK-LG', ink: '#8F2A1E', inkName: 'BRICK', mark: 'm-gen', flagship: true,
+    slug: 'truck-lagbe-seo-aeo', logo: 'truck-lagbe.png', ref: 'TRK-LG', ink: '#8F2A1E', inkName: 'BRICK', mark: 'm-gen', flagship: true,
     name: 'Truck Lagbe', h: ['Truck', 'Lagbe'], kicker: 'SEO + AEO · LOGISTICS',
     res: '2.6x monthly organic clicks in 2026', cat: 'LOGISTICS · 12 MONTHS', time: '12 months', fact: '170K AI IMPRESSIONS',
     seo: { title: 'SEO & AEO Case Study: Truck Lagbe, 2.6x Organic Clicks', description: 'Truck Lagbe grew monthly organic clicks from 3.2K to 8.29K in 2026 and earned 170K impressions in Google’s AI features. See the 12-month plan.', about: ['Logistics SEO', 'Answer engine optimization', 'Google AI Overviews', 'Website migration'] },
@@ -110,7 +110,7 @@ export const cases: CaseStudy[] = [
       steps: ['AUDIT', 'MIGRATION', 'CONTENT', 'AI ANSWERS'] },
   },
   {
-    slug: 'mybl-app-store-optimization', ref: 'MYB-AS', ink: '#7D4F00', inkName: 'OCHRE', mark: 'm-typ', flagship: true,
+    slug: 'mybl-app-store-optimization', logo: 'banglalink.png', ref: 'MYB-AS', ink: '#7D4F00', inkName: 'OCHRE', mark: 'm-typ', flagship: true,
     name: 'MyBL by Banglalink', h: ['MyBL by', 'Banglalink'], kicker: 'APP STORE OPTIMIZATION · TELECOM',
     res: '#1 on 13 of 22 app store searches', cat: 'MOBILE APP · 3 MONTHS', time: '3 months', fact: '1 TO 20 RANKED TERMS',
     seo: { title: 'ASO Case Study: MyBL by Banglalink, #1 on 13 Searches', description: 'Banglalink’s MyBL app reached #1 on 13 of 22 tracked app store searches in three months. See how new titles and descriptions did it without a redesign.', about: ['App store optimization', 'Google Play', 'Apple App Store', 'Keyword research'] },
@@ -174,7 +174,7 @@ export const cases: CaseStudy[] = [
       steps: ['FIND SPAM', 'CLEAN UP', 'DISAVOW', 'REBUILD'] },
   },
   {
-    slug: 'green-delta-insurance-seo', ref: 'GDI-LD', ink: '#1E5A44', inkName: 'BOTTLE GREEN', mark: 'm-typ', flagship: false,
+    slug: 'green-delta-insurance-seo', logo: 'greendelta.png', ref: 'GDI-LD', ink: '#1E5A44', inkName: 'BOTTLE GREEN', mark: 'm-typ', flagship: false,
     name: 'Green Delta Insurance', h: ['Green Delta', 'Insurance'], kicker: 'FINANCE SEO · LEAD GENERATION',
     res: '+546% lead forms in 6 months', cat: 'INSURANCE · 6 MONTHS', time: '6 months', fact: '50+ KEYWORDS ON PAGE 1',
     seo: { title: 'Insurance SEO Case Study: Green Delta, +546% Leads', description: 'Green Delta Insurance raised lead form submissions 546% and organic traffic 35% in six months. See the structure, content and tracking behind it.', about: ['Insurance SEO', 'YMYL content', 'Lead generation', 'Conversion tracking'] },
@@ -190,7 +190,7 @@ export const cases: CaseStudy[] = [
       steps: ['STRUCTURE', 'CONTENT', 'TRACKING', 'LINKS'] },
   },
   {
-    slug: 'jcx-developments-seo', ref: 'JCX-RE', ink: '#33349B', inkName: 'INDIGO', mark: 'm-gen', flagship: false,
+    slug: 'jcx-developments-seo', logo: 'jcx.png', ref: 'JCX-RE', ink: '#33349B', inkName: 'INDIGO', mark: 'm-gen', flagship: false,
     name: 'JCX Developments', h: ['JCX', 'Developments'], kicker: 'REAL ESTATE SEO + AEO · DHAKA',
     res: '+109% organic traffic in 6 months', cat: 'REAL ESTATE · 6 MONTHS', time: '6 months', fact: 'NAMED IN AI OVERVIEWS',
     seo: { title: 'Real Estate SEO & AEO Case Study: JCX Developments', description: 'JCX Developments grew organic traffic 109% in six months, and Google’s AI Overview now names it among Bangladesh’s major developers. See the work.', about: ['Real estate SEO', 'Answer engine optimization', 'Google AI Overviews', 'ChatGPT visibility'] },
@@ -206,7 +206,7 @@ export const cases: CaseStudy[] = [
       steps: ['TECHNICAL', 'STRUCTURE', 'CONTENT', 'LINKS'] },
   },
   {
-    slug: 'ritz-restaurant-local-seo', ref: 'RTZ-LC', ink: '#6E1F5C', inkName: 'PLUM', mark: 'm-loc', flagship: false,
+    slug: 'ritz-restaurant-local-seo', logo: 'ritz.png', ref: 'RTZ-LC', ink: '#6E1F5C', inkName: 'PLUM', mark: 'm-loc', flagship: false,
     name: 'RITZ by Seeds and Scions', h: ['RITZ by Seeds', 'and Scions'], kicker: 'LOCAL SEO · RESTAURANT',
     res: '+884% organic traffic in 5 months', cat: 'RESTAURANT · 5 MONTHS', time: '5 months', fact: '2,470+ DIRECTION REQUESTS',
     seo: { title: 'Local SEO Case Study: RITZ Restaurant, Dhaka', description: 'A fine dining restaurant in Dhaka grew organic traffic 884% and got 450+ calls and 2,470+ direction requests from its Google profile. See how.', about: ['Local SEO', 'Restaurant SEO', 'Google Business Profile', 'Google Maps'] },
@@ -222,7 +222,7 @@ export const cases: CaseStudy[] = [
       steps: ['PROFILE', 'LISTINGS', 'REVIEWS', 'WEBSITE'] },
   },
   {
-    slug: 'seraphic-associate-b2b-seo', ref: 'SRP-B2', ink: '#446B00', inkName: 'OLIVE', mark: 'm-brd', flagship: false,
+    slug: 'seraphic-associate-b2b-seo', logo: 'seraphic.png', ref: 'SRP-B2', ink: '#446B00', inkName: 'OLIVE', mark: 'm-brd', flagship: false,
     name: 'Seraphic Associate', h: ['Seraphic', 'Associate'], kicker: 'B2B SEO · INDUSTRIAL MACHINERY',
     res: '+73% organic traffic', cat: 'MACHINERY · SINCE 2024', time: 'Since 2024', fact: '60+ KEYWORDS ON PAGE 1',
     seo: { title: 'B2B SEO Case Study: Seraphic Associate, Machinery', description: 'Seraphic Associate imports industrial machinery in Bangladesh. Organic traffic grew 73% and 60+ keywords reached Google’s first page. See the work.', about: ['B2B SEO', 'Industrial SEO', 'Keyword mapping', 'Link building'] },
@@ -286,7 +286,7 @@ export const cases: CaseStudy[] = [
       steps: ['BUYER', 'KEYWORDS', 'MATCH', 'ARTICLES'] },
   },
   {
-    slug: 'lazeez-bazar-online-store', ref: 'LZB-ST', ink: '#2C5E1E', inkName: 'FOREST', mark: 'm-3d', flagship: false,
+    slug: 'lazeez-bazar-online-store', logo: 'lazeez-bazar.png', ref: 'LZB-ST', ink: '#2C5E1E', inkName: 'FOREST', mark: 'm-3d', flagship: false,
     name: 'Lazeez Bazar', h: ['Lazeez', 'Bazar'], kicker: 'NEW ONLINE STORE · FOOD',
     res: 'A Bangla and English store, 100 for SEO in Lighthouse', cat: 'FOOD STORE · NOVEMBER 2026', time: 'Nov 2026', fact: '3/3 AI BROWSING CHECKS',
     seo: { title: 'SEO-Ready Online Store Case Study: Lazeez Bazar', description: 'Lazeez Bazar sells natural food in Bangla and English. Its new store scores 100 for SEO in Lighthouse and was built for AI assistants to read.', about: ['E-commerce website', 'Bilingual SEO', 'Structured data', 'AI search optimization'] },
@@ -302,7 +302,7 @@ export const cases: CaseStudy[] = [
       steps: ['LANGUAGES', 'STORE', 'SCHEMA', 'SPEED'] },
   },
   {
-    slug: 'cci-foundation-website', ref: 'CCI-WB', ink: '#94194C', inkName: 'BERRY', mark: 'm-gen', flagship: false,
+    slug: 'cci-foundation-website', logo: 'cci-foundation.png', ref: 'CCI-WB', ink: '#94194C', inkName: 'BERRY', mark: 'm-gen', flagship: false,
     name: 'CCI Foundation', h: ['CCI', 'Foundation'], kicker: 'NEW WEBSITE · NON-PROFIT',
     res: '21 pages, ready for Google and AI answers', cat: 'NON-PROFIT · 2025', time: '2025', fact: '37+ PODCAST EPISODES',
     seo: { title: 'SEO-Ready Website Case Study: CCI Foundation', description: 'CCI Foundation supports cancer patients in Bangladesh. See how its 21-page website was built to be found on Google and quoted in AI answers.', about: ['Non-profit website', 'Technical SEO', 'Schema.org structured data', 'llms.txt'] },

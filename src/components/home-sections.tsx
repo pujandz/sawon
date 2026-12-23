@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { about, answers, cases, contact, credentials, hero, marks, me, process as work, recommendations, services, talk } from '@/content';
 import { asset } from '@/lib/asset';
 import { external, mailto, n2, tel } from '@/lib/text';
@@ -153,9 +153,11 @@ export function Work() {
             {cases.map((c, i) => (
               <a className="job" key={c.slug} href={`/${c.slug}/`} data-open={c.slug} data-case={c.slug} data-ref={c.ref} data-name={c.name} data-year={c.time} data-mark={c.mark} data-fact={c.fact} data-video={asset(`/media/${c.slug}.mp4`)}>
                 <span className="n mk">[{n2(i + 1)}]</span>
-                {/* 240 px thumbnails are already small WebP files */}
+                {/* named clients show their logo; the others keep the plate with their result. Both are small files already */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="th" src={asset(`/media/th/${c.slug}.webp`)} alt="" width={240} height={160} loading="lazy" decoding="async" />{' '}
+                {c.logo ? <span className={`th th-l${c.slug === 'ritz-restaurant-local-seo' ? ' th-ink' : ''}`} style={{ '--case-ink': c.ink } as CSSProperties}><img src={asset(`/media/brands/${c.logo}`)} alt="" loading="lazy" decoding="async" /></span>
+                  // eslint-disable-next-line @next/next/no-img-element
+                  : <img className="th" src={asset(`/media/th/${c.slug}.webp`)} alt="" width={240} height={160} loading="lazy" decoding="async" />}{' '}
                 <span className="t">{c.name}{c.flagship && <Icon id="m-sel" label="flagship" />}<em className="res">{c.res}</em></span>{' '}
                 <span className="c"><Icon id={c.mark} />{c.cat}</span>
               </a>
