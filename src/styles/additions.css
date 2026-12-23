@@ -1,0 +1,64 @@
+/* smooth scrolling (Lenis): the browser's own scroll animation has to be off while it runs */
+html.lenis{scroll-behavior:auto!important}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+
+/* ---------- parts added for this site ---------- */
+.sh{font:inherit;letter-spacing:inherit;margin:0;opacity:.72;text-transform:inherit}
+.ch{margin:0;font:inherit;letter-spacing:inherit}
+h3.lead,h2.lead{font-weight:inherit;margin-top:0}
+.ul{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.aw-f h3.aw-fh{font:inherit;letter-spacing:inherit;margin:8px 0 0}
+.tb{gap:6px 0!important}.tb span:not(:last-child)::after{content:"·";margin:0 9px;opacity:.6}
+
+.case{overflow-x:hidden}
+
+/* recommendations */
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.rec{margin:0;border-top:1px solid var(--rule);padding:18px 0 30px;display:flex;flex-direction:column;gap:14px}
+.rec blockquote{margin:0;font-size:14px;line-height:1.65}
+.rec figcaption{display:grid;gap:3px;margin-top:auto;font-size:11.5px;line-height:1.5}
+.rec strong{font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:-.01em}
+@media(max-width:780px){.recs{grid-template-columns:1fr}}
+
+/* answers */
+.tw{margin:34px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.tbl caption{text-align:left;padding-bottom:10px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-top:1px solid var(--rule)}
+.tbl thead th{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.03em;border-top:0;border-bottom:1.5px solid var(--ink)}
+.tbl thead td{border-top:0;border-bottom:1.5px solid var(--ink)}
+.tbl tbody th{font-weight:500;width:24%}
+.qas{display:grid;gap:0;margin-top:44px}
+.qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 30px;border-top:1px solid var(--rule);padding:20px 0 24px}
+.qa h3{margin:0;font-family:var(--display);font-weight:500;font-size:16px;line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
+.qa p{margin:0;font-size:14.5px;line-height:1.65;max-width:58ch}
+@media(max-width:780px){
+  .qa{grid-template-columns:1fr}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl,.tbl caption,.tbl tbody,.tbl tr,.tbl tbody th,.tbl td{display:block;width:auto}
+  .tbl tr{border-top:1px solid var(--rule);padding:12px 0}
+  .tbl tbody th{border:0;padding:0 0 6px;font-family:var(--display)}
+  .tbl td{border:0;padding:3px 0 3px 52px;position:relative}
+  .tbl td::before{content:attr(data-h);position:absolute;left:0;font-size:11px;letter-spacing:.08em;line-height:1.9}
+}
+
+/* plain pages: facts and single cases */
+.pg main{min-height:70vh}
+.pg .case-in,.fx{padding-block:clamp(28px,5vh,56px) 90px}
+.pg .case-t{grid-column:1 / span 7}
+.crumb{margin-bottom:clamp(28px,6vh,64px)}
+.crumb a{color:inherit}
+.fx-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:40px;align-items:end;margin-bottom:60px}
+.fx-h img{width:100%;height:auto;border:1.5px solid var(--ink)}
+.fx section{border-top:1.5px solid var(--ink);padding:18px 0 34px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 30px}
+.fx section h2{grid-row:1 / span 20;margin:10px 0 0;font-family:var(--display);font-weight:500;font-size:18px;line-height:1.3;letter-spacing:-.03em}
+.fx section > :not(h2){grid-column:2}
+.fx .line{grid-template-columns:9.5em minmax(0,1fr)}
+.fx .line:nth-child(2){border-top:0}
+.fx .line b{font-weight:500}
+@media(max-width:780px){.pg .case-t{grid-column:1 / -1}.fx-h{grid-template-columns:1fr}.fx-h img{max-width:260px}.fx section{grid-template-columns:1fr}.fx section > :not(h2){grid-column:1}.fx section h2{grid-row:auto;margin-bottom:8px}.fx .line{grid-template-columns:1fr;gap:2px}}
+@media(max-width:780px){.pg .bar nav a{display:inline-block!important}.pg .bar nav{display:flex;align-items:center;gap:14px}}
+@media(max-width:430px){.pg .bar nav{gap:11px;letter-spacing:.02em}}
+
+/* the ink sits on its own canvas, so the film under it needs no filter */
+.pass .op-v.inked video{filter:none;mix-blend-mode:normal}

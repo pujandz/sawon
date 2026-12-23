@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your receipt · Sawon Saha</title>
+<style>
+@font-face{font-family:'Martian Mono';font-weight:100 800;src:url(/fonts/martian-mono-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:400;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2')}
+html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Receipt of this visit"></canvas>
+<svg id="mk" viewBox="0 0 32 32" hidden><circle cx='13.5' cy='13.5' r='9'/><path d='M20.2 20.2 L28 28'/><path d='M9.4 13.8 L12.4 16.8 L17.8 10.6'/></svg>
+<script>
+/* The receipt of a visit, drawn on one canvas so it can be saved as a PNG. It gets the visit from the page around it and sends nothing anywhere. */
+(function(){
+  var W = 760, K = 2, INK = '#C8271F', PAPER = '#F5F3EE', M = "'Martian Mono', monospace", D = "'DM Mono', monospace";
+  var cv = document.getElementById('c'), base = document.createElement('canvas'), heat = document.createElement('canvas'), st = null, ty = 0, H = 0, stampAt = 0, warm = 0, raf = 0;
+  heat.width = 620; heat.height = 66; var hx = heat.getContext('2d'), layer = document.createElement('canvas'); layer.width = 620 * K; layer.height = 66 * K;
+  var MARK = [].map.call(document.querySelectorAll('#mk > *'), function(n){ return n.tagName === 'circle' ? 'M' + (+n.getAttribute('cx') - +n.getAttribute('r')) + ' ' + n.getAttribute('cy') + ' a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0' : n.getAttribute('d'); });
+  var T39 = {'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','S':'nnwnnnwwn','-':'nwnnnnwnw','*':'nwnnwnwnn'};
+  function hash(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(n){ return function(){ n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; }; }
+  function mark(g, x, y, s, col, w){ g.save(); g.translate(x, y); g.scale(s / 32, s / 32); g.strokeStyle = col; g.lineWidth = w || 2.6; g.lineCap = g.lineJoin = 'round'; MARK.forEach(function(d){ g.stroke(new Path2D(d)); }); g.restore(); }
+  function layout(g, m, dry){
+    var v = m.visit, L = 70, R = W - 70, y = 0;
+    function t(s, x, yy, size, o){ if(dry) return; o = o || {}; g.save(); g.font = (o.w || 400) + ' ' + size + 'px ' + (o.f || M); g.fillStyle = o.c || INK; g.globalAlpha = o.a == null ? 1 : o.a; g.textAlign = o.al || 'left'; if('letterSpacing' in g) g.letterSpacing = (o.ls || 0) + 'px'; var q = String(s); if(o.max) while(q.length > 2 && g.measureText(q).width > o.max) q = q.slice(0, -1); g.fillText(q, x, yy); g.restore(); }
+    function rule(yy, w){ if(dry) return; g.save(); g.strokeStyle = INK; g.lineWidth = w || 1.4; if(!w) g.setLineDash([5, 6]); g.beginPath(); g.moveTo(L, yy); g.lineTo(R, yy); g.stroke(); g.restore(); }
+    function row(a, b, yy, al){ if(dry) return; g.save(); g.font = '400 19px ' + D; g.fillStyle = INK; g.globalAlpha = al || 1; g.textAlign = 'right'; g.fillText(b, R, yy); var bw = g.measureText(b).width; g.textAlign = 'left'; var s = a, room = R - L - bw - 24; while(s.length > 2 && g.measureText(s).width > room) s = s.slice(0, -1); g.fillText(s, L, yy); g.globalAlpha = .4; for(var x = L + g.measureText(s).width + 10; x < R - bw - 12; x += 9) g.fillRect(x, yy - 1.5, 2, 2); g.restore(); }
+    y = 78; if(!dry) mark(g, L, y - 34, 56, INK, 2.6); t('SAWON SAHA', L + 76, y - 6, 27, { w: 500, ls: -.6 }); t('SEO & AEO SPECIALIST', L + 76, y + 18, 14, { ls: 1.2 }); t(v.prod, R, y - 6, 16, { al: 'right' }); t(v.time, R, y + 18, 16, { al: 'right' });
+    y += 58; rule(y, 2.4);
+    y += 62; t(m.face ? 'PRINTED FOR' : 'VISITOR RECEIPT', L, y - 26, 14, { ls: 1.6, a: .85 }); y += 34; t(m.name.toUpperCase(), L - 2, y, m.name.length > 14 ? 40 : 58, { w: 500, ls: -3, max: R - L }); y += 32; t(m.role.toUpperCase(), L, y, 16, { ls: 1.4, max: R - L });
+    /* a pattern grown from the visit, and from the name once there is one */
+    y += 28; var cols = 31, rows = m.face ? 9 : 5, s = (R - L) / cols, r = rng(hash((m.face ? m.name + '|' + m.role + '|' : '') + (v.fp && v.fp.k || v.code)));
+    if(!dry){ g.fillStyle = INK; for(var j = 0; j < rows; j++) for(var i = 0; i <= cols >> 1; i++){ var q = r(), rad = q < .34 ? 0 : s * (.14 + q * .34); if(rad) [i, cols - 1 - i].forEach(function(c){ g.beginPath(); g.arc(L + (c + .5) * s, y + (j + .5) * s, rad, 0, 7); g.fill(); }); } } y += rows * s;
+    /* heat-sensitive strip */
+    y += 26; ty = y; if(!dry){ g.fillStyle = INK; g.fillRect(L, y, R - L, 66); t('RUB THIS STRIP', W / 2, y + 39, 16, { al: 'center', c: PAPER, ls: 3 }); } y += 66;
+    y += 52; t(v.sec[0], L, y, 17, { w: 500 }); t(v.total[1], R, y, 17, { al: 'right', w: 500 }); if(v.items.length) v.items.forEach(function(it){ y += 31; row(it[1], it[0], y); }); else { y += 31; row('None yet. Six are waiting above', '00', y, .8); }
+    y += 30; rule(y); y += 38; t(v.sec[1], L, y, 17, { w: 500 }); v.stats.forEach(function(q){ y += 31; row(q[0], q[1], y); });
+    y += 30; rule(y); y += 38; t(v.achN[0], L, y, 17, { w: 500 }); t(v.achN[1], R, y, 17, { al: 'right', w: 500 }); v.ach.forEach(function(a){ y += 31; row((a[0] ? '+ ' : '  ') + a[1], a[2], y, a[0] ? 1 : .72); });
+    y += 34; rule(y, 2.4); y += 28; if(!dry){ var code = '*' + v.code + '*', pos = [], x = 0; code.split('').forEach(function(c){ var p = T39[c] || T39['-']; for(var i = 0; i < 9; i++){ var w = p[i] === 'w' ? 2.6 : 1; if(i % 2 === 0) pos.push([x, w]); x += w; } x += 1; }); g.fillStyle = INK; pos.forEach(function(q){ g.fillRect(L + q[0] * (R - L) / x, y, q[1] * (R - L) / x, 72); }); }
+    y += 98; t('*' + v.code + '*', W / 2, y, 15, { al: 'center', ls: 2 }); y += 44; t(v.thx[0], W / 2, y, 15, { al: 'center', ls: 1 }); y += 26; t(v.thx[1], W / 2, y, 15, { al: 'center', ls: 1 }); y += 26; t('SAWONSAHA.COM', W / 2, y, 15, { al: 'center', ls: 1 }); return y + 74;
+  }
+  function build(){
+    H = Math.ceil(layout(null, st, true)); base.width = cv.width = W * K; base.height = cv.height = H * K; var g = base.getContext('2d'); g.scale(K, K);
+    g.fillStyle = PAPER; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, H - 12); for(var x = W; x > 0; x -= 20){ g.lineTo(x - 10, H); g.lineTo(Math.max(0, x - 20), H - 12); } g.closePath(); g.fill();
+    layout(g, st, false); paint(); parent.postMessage({ ss: 'size', w: W, h: H, ty: ty }, '*');
+  }
+  function stamp(g, k){
+    var v = st.visit; g.save(); g.translate(W - 170, H - 250); g.rotate(-.24); var s = 1 + (1 - k) * .7; g.scale(s, s); g.globalAlpha = k * .92; g.strokeStyle = g.fillStyle = INK; g.textAlign = 'center';
+    g.fillStyle = PAPER; g.beginPath(); g.arc(0, 0, 108, 0, 7); g.fill(); g.fillStyle = INK; [[108, 5], [100, 1.6], [70, 2.4]].forEach(function(q){ g.lineWidth = q[1]; g.beginPath(); g.arc(0, 0, q[0], 0, 7); g.stroke(); });
+    g.font = '500 14px ' + M; var ring = v.ring, n = ring.length; for(var i = 0; i < n; i++){ g.save(); g.rotate(i / n * Math.PI * 2 - Math.PI * .72); g.fillText(ring[i], 0, -80); g.restore(); }
+    g.font = '500 ' + (v.st[0].length > 5 ? 20 : 27) + 'px ' + M; g.fillText(v.st[0], 0, 0); g.font = '500 ' + (v.st[1].length > 7 ? 15 : 19) + 'px ' + M; g.fillText(v.st[1], 0, 26); g.restore();
+  }
+  function paint(){
+    if(!st) return; var g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0);
+    if(warm > 0){ var q = layer.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, layer.width, layer.height); q.fillStyle = PAPER; q.fillRect(0, 0, layer.width, layer.height); q.fillStyle = INK; q.textAlign = 'center'; q.font = '500 ' + 24 * K + 'px ' + M; q.fillText('FOUND IN GOOGLE, QUOTED IN AI', layer.width / 2, 42 * K); q.globalCompositeOperation = 'destination-in'; q.drawImage(heat, 0, 0, layer.width, layer.height); g.drawImage(layer, 70 * K, ty * K); }
+    if(stampAt){ g.setTransform(K, 0, 0, K, 0, 0); stamp(g, Math.min(1, (performance.now() - stampAt) / 170)); }
+  }
+  function tick(){ raf = 0; if(warm > 0){ warm--; if(warm < 200){ hx.globalCompositeOperation = 'destination-out'; hx.fillStyle = 'rgba(0,0,0,.022)'; hx.fillRect(0, 0, 620, 66); hx.globalCompositeOperation = 'source-over'; } } paint(); if(warm > 0 || (stampAt && performance.now() - stampAt < 260)) raf = requestAnimationFrame(tick); }
+  function go(){ if(!raf) raf = requestAnimationFrame(tick); }
+  var need = 0; function redraw(){ clearTimeout(need); need = setTimeout(function(){ if(st) build(); }, 20); }
+  addEventListener('message', function(e){
+    if(e.source !== parent) return; var m = e.data || {}; if(m.ss !== 'slip') return;
+    if(m.visit){ st = { visit: m.visit, name: String(m.name || 'Guest').slice(0, 22), role: String(m.role || 'Sheet visitor').slice(0, 26), face: !!m.face }; if(!m.stamped) stampAt = 0; redraw(); return; }
+    if(m.name && st && st.face){ st.name = String(m.name).slice(0, 22); redraw(); return; }
+    if(m.stamped){ stampAt = performance.now(); go(); }
+    if(m.rub && st){ var x = m.rub[0] * 620, y = m.rub[1] * 66, gr = hx.createRadialGradient(x, y, 0, x, y, 62); gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); hx.fillStyle = gr; hx.fillRect(0, 0, 620, 66); warm = 320; go(); }
+    if(m.save && st) cv.toBlob(function(b){ if(!b) return; var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = 'sawon-saha-receipt-' + st.visit.lot + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }, 'image/png');
+  });
+  Promise.all([document.fonts.load('500 20px "Martian Mono"'), document.fonts.load('400 20px "DM Mono"')]).then(function(){ parent.postMessage({ ss: 'ready' }, '*'); }, function(){ parent.postMessage({ ss: 'ready' }, '*'); });
+})();
+</script>
+</body>
+</html>

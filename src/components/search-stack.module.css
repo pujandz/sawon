@@ -1,0 +1,8 @@
+.figure { margin-inline: 0; }
+.stage { overflow: hidden; touch-action: pan-y; }
+.flat[data-off] { opacity: 0; }
+.sheet { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.top { fill: var(--ink); }
+.line { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0.35; }
+.topLine { fill: none; stroke: var(--paper); stroke-width: 2; }
+.canvas { position: absolute !important; inset: 0; }

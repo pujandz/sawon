@@ -1,0 +1,19 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./fonts.css";
+@import "./sheet.css";
+@import "./additions.css";
+
+/* the sheet's own tokens, so Tailwind classes can use them: text-ink, bg-paper, font-display */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-t: var(--ink-t);
+  --color-rule: var(--rule);
+  --font-display: var(--display);
+  --font-text: var(--text);
+}
+
+/* first visit: a clean sheet of paper covers the page until the loader takes over (see lib/boot.ts) */
+html.boot::before { content: ""; position: fixed; inset: 0; z-index: 90; background: var(--paper); }
