@@ -211,10 +211,10 @@ export function LegendCards() {
   return (
     <>
       <div className="lg-g" id="lgG">
-        <a className="lg-c" data-k="rub" href="#pass" data-ev="legend-rub">
+        <a className="lg-c" data-k="photo" href="#pass" data-ev="legend-photo">
           <span className="lg-n mk">
             <span>
-              {"RUB"}
+              <span className="lg-dm">{"HOVER"}</span><span className="lg-dt">{"TAP"}</span>
             </span>
           </span>
           <span className="lg-s" aria-hidden="true">
@@ -230,13 +230,13 @@ export function LegendCards() {
             <i className="lg-cur lg-cur1" />
           </span>
           <b className="lg-t mk">
-            {"Rub the photo"}
+            <span className="lg-dm">{"Hover over the drawing"}</span><span className="lg-dt">{"Tap the drawing"}</span>
           </b>
           <span className="lg-d lg-dm">
-            {"Colour follows the pointer"}
+            {"It turns into the real photo"}
           </span>
           <span className="lg-d lg-dt">
-            {"Colour follows your finger"}
+            {"It turns into the real photo"}
           </span>
         </a>
         <a className="lg-c" data-k="shoot" href="#pass" data-ev="legend-shoot">

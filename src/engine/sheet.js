@@ -1516,7 +1516,7 @@ export function startSheet(opts){
       var ps = document.getElementById('pass'), ov = ps && ps.querySelector('.op-v'), at = 0; if(!ov) return;
       ov.addEventListener('pointerenter', function(e){ if(e.pointerType !== 'mouse') return; clearTimeout(at); at = setTimeout(function(){ ps.classList.add('aim'); }, 500); });
       ov.addEventListener('pointerleave', function(){ clearTimeout(at); at = setTimeout(function(){ ps.classList.remove('aim'); }, 2200); });
-      /* mouse only: while the photo is on screen and nobody has shot yet, the two hint lines take turns (rub, then label gun) */
+      /* mouse only: while the photo is on screen and nobody has shot yet, the two hint lines take turns (hover, then label gun) */
       if(window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         var vis = false, alt = 0; try{ new IntersectionObserver(function(en){ vis = en[0].isIntersecting; }, { threshold: .4 }).observe(ps); }catch(err){ vis = true; }
         setInterval(function(){ if(!vis || document.hidden || ps.classList.contains('fired') || ps.classList.contains('aim')) { ps.classList.remove('alt'); return; } alt = alt ? 0 : 1; ps.classList.toggle('alt', !!alt); }, 3600);
@@ -1573,7 +1573,7 @@ export function startSheet(opts){
       ['seals', 'SEAL COLLECTOR', 'stamped 5 credentials', 'm-awd'],
       ['copy', 'COPYCAT', 'copied something', 'm-ref'],
       ['contact', 'CONTACT MADE', 'took the email address', 'm-ref'],
-      ['face', 'FACE CONTROL', 'warmed the ink on the photo', 'm-loc'],
+      ['face', 'FACE CONTROL', 'met the real face behind the drawing', 'm-loc'],
       ['press', 'PRINTED', 'printed a receipt', 'm-ref']
     ];
     var V = window.__visit = { t0: Date.now(), seen: [], clicks: 0, depth: 0, seals: [], got: [], list: A };
@@ -1791,82 +1791,21 @@ export function startSheet(opts){
 
   })();
 
-  /* ---- staff pass: the portrait video printed in red ink, a loupe for the real footage, a swing on the lanyard ---- */
+  /* ---- staff pass: face control on the portrait, a swing on the lanyard. The drawing and the photo swap in components/portrait.tsx ---- */
   (function(){
     var pass = document.getElementById('pass'); if(!pass) return;
-    var card = pass.querySelector('.pass-card'), box = pass.querySelector('.op-v'), vid = box.querySelector('video'), cv = box.querySelector('.op-ht');
+    var card = pass.querySelector('.pass-card'), box = pass.querySelector('.op-v');
     if(window.__bc) window.__bc(pass.querySelector('.pass-bc svg'), 'SS-0001');
-    /* the photo is printed in one ink: shadows become red, highlights stay paper. It is inked once and then only moved,
-       so the first screen scrolls freely; the film underneath stays in colour and shows where the ink has been warmed away */
-    var ctx = cv.getContext('2d'), N = 560, NH = N, vis = false, last = 0, cX = 0, cY = 0, cW = 1, cH = 1, print = null, S = 900;
-    function fit(){
-      var b = box.getBoundingClientRect(); if(!b.width || !b.height) return;
-      NH = Math.round(N * b.height / b.width); cv.width = N; cv.height = NH;
-      if(print) paint(); else { ctx.fillStyle = '#D52D29'; ctx.fillRect(0, 0, N, NH); }
-    }
-    var photo = new Image(); photo.onload = function(){
-      var c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), P = [245, 243, 238], I = [213, 45, 41], L = []; c.width = c.height = S; g.drawImage(photo, 0, 0, S, S);
-      for(var i = 0; i < 256; i++){ var l = Math.min(1, Math.max(0, (Math.pow(i / 255, .8) - .08) * 1.28)); L[i] = [I[0] + (P[0] - I[0]) * l, I[1] + (P[1] - I[1]) * l, I[2] + (P[2] - I[2]) * l]; }
-      try{ var im = g.getImageData(0, 0, S, S), px = im.data; for(var k = 0; k < px.length; k += 4){ var v = L[(px[k] * 77 + px[k + 1] * 151 + px[k + 2] * 28) >> 8]; px[k] = v[0]; px[k + 1] = v[1]; px[k + 2] = v[2]; } g.putImageData(im, 0, 0); }
-      catch(err){ cv.style.display = 'none'; return; }
-      print = c; box.classList.add('inked'); paint();
-    }; photo.src = vid.getAttribute('poster');
-    /* the same slow zoom as the film (six seconds, 1 to 1.06), so the ink and the colour below line up */
-    function paint(){
-      var ar = N / NH; if(ar < 1){ cH = 1; cW = ar; cX = (1 - cW) / 2; cY = 0; } else { cW = 1; cH = 1 / ar; cX = 0; cY = (1 - cH) / 2; }
-      var z = 1.03 - .03 * Math.cos(Math.PI * 2 * (vid.currentTime || 0) / 6), o = 1 - 1 / z;
-      ctx.drawImage(print, (o / 2 + cX / z) * S, (o * .36 + cY / z) * S, cW / z * S, cH / z * S, 0, 0, N, NH);
-    }
-    fit(); if('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
-    function frame(t){
-      if(!vis) return;
-      requestAnimationFrame(frame);
-      if(t - last < 40 || !print) return; last = t;
-      if(document.querySelector('.case.open')){ if(!vid.paused) vid.pause(); return; }
-      if(vid.paused) go();
-      paint(); heat();
-    }
-    var hc = document.createElement('canvas'), hx = hc.getContext('2d'), HN = 64, warm = 0, lastP = null;
-    hc.width = hc.height = HN;
-    function blob(fx, fy, a){
-      var r = HN * .22, g = hx.createRadialGradient(fx * HN, fy * HN, 0, fx * HN, fy * HN, r);
-      g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(.55, 'rgba(0,0,0,' + (a * .55) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      hx.fillStyle = g; hx.fillRect(fx * HN - r, fy * HN - r, r * 2, r * 2);
-    }
-    function warmAt(fx, fy){
-      if(lastP){ var dx = fx - lastP[0], dy = fy - lastP[1], d = Math.hypot(dx, dy), n = Math.min(12, Math.ceil(d / .025)); for(var i = 1; i <= n; i++) blob(lastP[0] + dx * i / n, lastP[1] + dy * i / n, .3); }
-      else blob(fx, fy, .3);
-      lastP = [fx, fy]; warm = 90; box.classList.add('hot');
-      if(!vis) return;
-    }
-    function heat(){
-      if(warm <= 0) return; warm--;
-      hx.globalCompositeOperation = 'destination-out'; hx.fillStyle = 'rgba(0,0,0,.028)'; hx.fillRect(0, 0, HN, HN); hx.globalCompositeOperation = 'source-over';
-      ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(hc, 0, 0, N, NH); ctx.globalCompositeOperation = 'source-over';
-    }
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* the film is started by hand as well: iPhone can hold back muted autoplay until the first gesture, so every early touch or scroll nudges it */
-    vid.muted = true; vid.setAttribute('muted', ''); vid.playsInline = true;
-    function go(){ if(vid.paused && vis){ var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); } }
-    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function(ev){ addEventListener(ev, go, { passive: true }); });
-    vid.addEventListener('canplay', go); document.addEventListener('visibilitychange', function(){ if(!document.hidden) go(); });
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if(vis){ go(); requestAnimationFrame(frame); } }).observe(box);
-    else { vis = true; go(); requestAnimationFrame(frame); }
-    /* loupe + face control */
-    var hold = 0, done = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, hold = 0, done = false;
     function stamp(){ if(done) return; done = true; pass.classList.add('ok'); if(window.__ach) __ach('face'); }
-    function at(cx, cy){ var r = cv.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; }
-    box.addEventListener('touchstart', function(e){ lastP = null; var f = at(e.touches[0].clientX, e.touches[0].clientY); warmAt(f[0], f[1]); }, { passive: true });
-    box.addEventListener('touchmove', function(e){ var f = at(e.touches[0].clientX, e.touches[0].clientY); if(f[0] >= 0 && f[0] <= 1 && f[1] >= 0 && f[1] <= 1) warmAt(f[0], f[1]); }, { passive: true });
     box.addEventListener('pointermove', function(e){
       if(e.pointerType === 'touch') return;
-      var f = at(e.clientX, e.clientY), fx = f[0], fy = f[1];
-      warmAt(fx, fy);
+      var r = box.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
       var onFace = fx > .32 && fx < .68 && fy > .12 && fy < .58;
       if(onFace && !hold && !done) hold = setTimeout(stamp, 700);
       if(!onFace && hold){ clearTimeout(hold); hold = 0; }
     });
-    box.addEventListener('pointerleave', function(){ lastP = null; if(hold){ clearTimeout(hold); hold = 0; } });
+    box.addEventListener('pointerleave', function(){ if(hold){ clearTimeout(hold); hold = 0; } });
     box.addEventListener('click', function(e){ if(e.pointerType === 'touch' || window.matchMedia('(hover: none)').matches) stamp(); });
     /* the pass hangs on its strap and swings toward the cursor, then settles */
     if(reduce || !window.matchMedia('(hover: hover)').matches) return;
@@ -2235,24 +2174,10 @@ export function startSheet(opts){
   window.addEventListener('resize', tick);
   tick();
 
-/* phones get their own game: a tap on the portrait leaves an ink stamp, a swipe still rubs the photo */
+/* phones: a tap on the drawing shows the real photo (components/portrait.tsx), so the hint says so */
   (function(){
-    if(!window.matchMedia('(hover: none)').matches) return;
-    var opv = document.querySelector('.op-v'); if(!opv) return;
-    var MARKS = ['m-sel', 'm-awd', 'm-ss', 'm-typ', 'm-brd', 'm-gen', 'm-3d', 'm-loc'], sx = 0, sy = 0, st = 0;
     var ha = document.querySelector('.pass-hint .ph-a');
-    if(ha){ ha.textContent = '◍ RUB THE PHOTO OR TAP TO STAMP IT'; }
-    opv.addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
-    opv.addEventListener('touchend', function(e){
-      var t = e.changedTouches[0]; if(Math.hypot(t.clientX - sx, t.clientY - sy) > 10 || Date.now() - st > 400) return;
-      var r = opv.getBoundingClientRect(), h = document.createElement('i'); h.className = 'hole';
-      h.style.left = ((t.clientX - r.left) / r.width * 100).toFixed(2) + '%'; h.style.top = ((t.clientY - r.top) / r.height * 100).toFixed(2) + '%';
-      h.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(1) + 'deg');
-      if(Math.random() < 0.15){ h.className = 'hole word mk'; h.textContent = 'APPROVED'; }
-      else h.innerHTML = '<svg viewBox="0 0 32 32"><use href="#' + MARKS[Math.floor(Math.random() * MARKS.length)] + '"/></svg>';
-      opv.appendChild(h); var all = opv.querySelectorAll('.hole'); if(all.length > 40) all[0].remove();
-      if(window.__sfx) __sfx('gun'); if(navigator.vibrate) navigator.vibrate(12);
-    }, { passive: true });
+    if(ha && window.matchMedia('(hover: none)').matches) ha.textContent = '◍ TAP THE DRAWING TO MEET THE REAL ME';
   })();
 
 /* the sheet shows the next step: a thin red outline on whatever to do now, name first, then the profession. it goes away as soon as it is done */

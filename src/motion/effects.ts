@@ -33,8 +33,6 @@ export function parallax(root: ParentNode) {
   };
   // on a phone the label sits right above its headline, so it stays put there
   if (window.innerWidth > 780) root.querySelectorAll<HTMLElement>('[data-plx]').forEach((el) => { if (el.parentElement) layer(el, el.parentElement, Number(el.dataset.plx) * 0.7, 48); });
-  // the film and the ink printed over it drift as one, so rubbing the ink away never shows a double edge
-  root.querySelectorAll<HTMLElement>('.op-v video, .op-v .op-ht').forEach((el) => { gsap.set(el, { scale: 1.12 }); if (el.parentElement) layer(el, el.parentElement, -0.06, 60); });
 }
 
 /** Underlines the section that is being read. */
