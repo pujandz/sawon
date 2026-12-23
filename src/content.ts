@@ -4,16 +4,16 @@
 
 export const site = {
   url: 'https://sawonsaha.com/',
-  title: 'Sawon Saha: SEO & AEO Specialist in Dhaka, Bangladesh',
+  title: 'Sawon Saha: SEO / AEO Enthusiast in Dhaka, Bangladesh',
   description: 'SEO Team Lead at Algomindz. Technical SEO, content, local SEO and answer engine optimization, with fifteen case studies and the numbers behind each one.',
-  ogTitle: 'Sawon Saha: SEO & AEO Specialist',
+  ogTitle: 'Sawon Saha: SEO / AEO Enthusiast',
   ogDescription: 'Found in Google, quoted in AI answers. Fifteen case studies with the numbers, and plain answers about SEO and AEO.',
   updated: '2026-12-23',
 };
 
 export const me = {
   name: 'Sawon Saha',
-  role: 'SEO & AEO Specialist',
+  role: 'SEO / AEO Enthusiast',
   role2: 'SEO Team Lead at Algomindz',
   base: 'Dhaka · GMT+6 · Remote',
   email: 'sawon.s907@gmail.com',
@@ -27,7 +27,7 @@ export const me = {
 };
 
 export const hero = {
-  intro: 'I’m Sawon Saha, an SEO and AEO specialist in Dhaka, Bangladesh, and SEO Team Lead at Algomindz. I help businesses get found in Google Search and cited in AI answers such as Google AI Overviews, ChatGPT and Perplexity. The work covers technical SEO, content, links and local search, for clients in Bangladesh and abroad.',
+  intro: 'I’m Sawon Saha, an SEO / AEO enthusiast in Dhaka, Bangladesh, and SEO Team Lead at Algomindz. I help businesses get found in Google Search and cited in AI answers such as Google AI Overviews, ChatGPT and Perplexity. The work covers technical SEO, content, links and local search, for clients in Bangladesh and abroad.',
   status: 'Available for projects · Dhaka / remote',
   pass: [['BASE', 'DHAKA, GMT+6'], ['FIELD', 'GOOGLE, AI ANSWERS'], ['LEAD', 'SEO TEAM, ALGOMINDZ'], ['CERT', 'GOOGLE, SEMRUSH, COURSERA']],
   experience: ([
@@ -350,7 +350,7 @@ export const recommendations = [
 
 export const about = {
   lead: 'I make websites easy to find and easy to quote.',
-  body: 'I’m an SEO Team Lead and AEO specialist in Dhaka, Bangladesh. I have worked in search since January 2022, first as an SEO Executive at Dcastalia Limited and then as an SEO Specialist at Digitomark, where I ran client projects from strategy to reporting. Since February 2025 I have led the SEO team at Algomindz. My clients have come from e-commerce, SaaS, local services, real estate, healthcare, legal and B2B, in Bangladesh and in the US, UK, Canada, Australia and the UAE.',
+  body: 'I’m an SEO Team Lead and SEO / AEO enthusiast in Dhaka, Bangladesh. I have worked in search since January 2022, first as an SEO Executive at Dcastalia Limited and then as an SEO Specialist at Digitomark, where I ran client projects from strategy to reporting. Since February 2025 I have led the SEO team at Algomindz. My clients have come from e-commerce, SaaS, local services, real estate, healthcare, legal and B2B, in Bangladesh and in the US, UK, Canada, Australia and the UAE.',
   how: [
     'Audit first. I want to know what is broken before anyone writes a new page.',
     'One roadmap for each site. A store and a law firm need different things from search.',
@@ -401,9 +401,9 @@ export const contact = {
 };
 
 export const facts = {
-  title: 'About Sawon Saha: SEO Team Lead & AEO Specialist',
+  title: 'About Sawon Saha: SEO Team Lead, SEO / AEO Enthusiast',
   description: 'Who Sawon Saha is: SEO Team Lead at Algomindz in Dhaka, with work history, certifications, case results, services and contact details on one page.',
-  intro: 'Sawon Saha is an SEO Team Lead and AEO specialist based in Dhaka, Bangladesh. He leads the SEO team at Algomindz and works remotely with clients in Bangladesh, the US, the UK, Canada, Australia and the UAE. His work covers technical SEO, content, link building, local SEO and answer engine optimization.',
+  intro: 'Sawon Saha is an SEO Team Lead and SEO / AEO enthusiast based in Dhaka, Bangladesh. He leads the SEO team at Algomindz and works remotely with clients in Bangladesh, the US, the UK, Canada, Australia and the UAE. His work covers technical SEO, content, link building, local SEO and answer engine optimization.',
 };
 
 export const pages = {
@@ -414,7 +414,7 @@ export const pages = {
     intro: 'E-commerce, logistics, telecom, healthcare, insurance, real estate and more. Every case shows where the client started, what we did and what changed.',
   },
   contact: {
-    title: 'Contact Sawon Saha: SEO & AEO Specialist in Dhaka',
+    title: 'Contact Sawon Saha: SEO / AEO Enthusiast in Dhaka',
     description: 'Write to Sawon Saha about an SEO audit, ongoing SEO or answer engine optimization. WhatsApp, email, phone and a short project brief on one page.',
     h: 'Let’s talk about your site',
   },

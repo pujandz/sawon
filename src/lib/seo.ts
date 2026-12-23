@@ -12,8 +12,8 @@ export function pageMeta({ title, description, path = '', ogTitle = title, ogDes
     description,
     authors: [{ name: me.name, url: site.url }],
     alternates: { canonical: url },
-    robots: { index: false, follow: false },
-    openGraph: { type, siteName: me.name, title: ogTitle, description: ogDescription, url, images: [{ url: `${site.url}og.jpg`, width: 1200, height: 630, alt: 'Sawon Saha, SEO and AEO specialist in Dhaka, Bangladesh' }] },
+    robots: { index: true, follow: true, 'max-image-preview': 'large' },
+    openGraph: { type, siteName: me.name, title: ogTitle, description: ogDescription, url, images: [{ url: `${site.url}og.jpg`, width: 1200, height: 630, alt: 'Sawon Saha, SEO / AEO enthusiast in Dhaka, Bangladesh' }] },
     twitter: { card: 'summary_large_image' },
     icons: { icon: [{ url: '/icon-32.png', type: 'image/png', sizes: '32x32' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }], apple: '/apple-touch-icon.png' },
   };
@@ -29,7 +29,7 @@ const certificates: [string, string][] = [
 ];
 const person = {
   '@type': 'Person', '@id': PERSON, name: me.name, url: site.url, image: `${site.url}media/faces/sawon-saha.jpg`,
-  jobTitle: 'SEO Team Lead & AEO Specialist', email: `mailto:${me.email}`, telephone: me.phone, description: facts.intro, address,
+  jobTitle: 'SEO Team Lead, SEO / AEO Enthusiast', email: `mailto:${me.email}`, telephone: me.phone, description: facts.intro, address,
   worksFor: { '@type': 'Organization', name: 'Algomindz' },
   knowsAbout: ['Search engine optimization', 'Answer engine optimization', 'Technical SEO', 'On-page SEO', 'Link building', 'Local SEO', 'Keyword research', 'Structured data', 'Google AI Overviews'],
   hasCredential: certificates.map(([name, by]) => ({ '@type': 'EducationalOccupationalCredential', name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: by } })),
