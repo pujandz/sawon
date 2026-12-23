@@ -4,8 +4,8 @@ import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { KINDS, LIMITS, type Brief } from '@/lib/brief-fields';
 
-/** `direct` is on when the site is connected to the API. Without it, or if the API does not answer, the brief opens in the visitor's email app, so it is never lost. */
-export function BriefForm({ direct, email }: { direct: boolean; email: string }) {
+/** `direct` is on when the site is connected to the API. Without it, or if the API does not answer, the brief opens in the visitor's email app, so it is never lost. On the contact page (`page`) it is always open. */
+export function BriefForm({ direct, email, page = false }: { direct: boolean; email: string; page?: boolean }) {
   const [note, setNote] = useState('');
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<Brief>({ defaultValues: { kind: 'SEO audit', name: '', contact: '', website: '', message: '', extra: '' } });
 
@@ -30,9 +30,7 @@ export function BriefForm({ direct, email }: { direct: boolean; email: string })
   };
   const field = (name: 'name' | 'contact') => ({ className: errors[name] ? 'bad' : undefined, 'aria-invalid': errors[name] ? true : undefined, ...register(name, { validate: (v) => v.trim().length >= LIMITS[name][0], maxLength: LIMITS[name][1] }) });
 
-  return (
-    <details className="of-d">
-      <summary className="mk">OR LEAVE A SHORT BRIEF ↓</summary>
+  const form = (
       <form className="of mk" noValidate onSubmit={handleSubmit(send, () => setNote('FILL IN THE MARKED FIELDS'))}>
         <div className="of-h"><span>PROJECT BRIEF · SS-2026</span><span>{direct ? 'GOES STRAIGHT TO SAWON' : 'OPENS IN YOUR EMAIL APP'}</span></div>
         <fieldset className="of-k"><legend>I NEED</legend>{KINDS.map(([value, label]) => <label key={value}><input type="radio" value={value} {...register('kind')} /><span>{label}</span></label>)}</fieldset>
@@ -48,6 +46,6 @@ export function BriefForm({ direct, email }: { direct: boolean; email: string })
           </span>
         </div>
       </form>
-    </details>
   );
+  return page ? form : <details className="of-d"><summary className="mk">OR LEAVE A SHORT BRIEF ↓</summary>{form}</details>;
 }

@@ -56,6 +56,12 @@ export const caseData = (c: CaseStudy) => {
     crumbs(['Work', `${site.url}#work`], [c.name, url]),
   ];
 };
+/** Portfolio, contact and blog. */
+export const pageData = (type: 'CollectionPage' | 'ContactPage', name: string, path: string, title: string) => [
+  { '@type': type, '@id': `${site.url}${path}#page`, url: site.url + path, name: title, inLanguage: 'en', about: { '@id': PERSON }, ...(type === 'CollectionPage' && { hasPart: cases.map((c) => ({ '@id': `${site.url}works/${c.slug}/#article` })) }) },
+  person,
+  crumbs([name, site.url + path]),
+];
 export const aboutData = [
   { '@type': 'ProfilePage', '@id': `${site.url}about-me/#page`, url: `${site.url}about-me/`, name: facts.title, dateModified: site.updated, inLanguage: 'en', mainEntity: { '@id': PERSON } },
   person,

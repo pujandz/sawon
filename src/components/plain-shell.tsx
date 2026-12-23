@@ -5,7 +5,7 @@ import { external } from '@/lib/text';
 import { SymbolDefs } from './drawings';
 import { Icon } from './ui';
 
-/** Header and footer of the case pages, the About page and the 404 page. */
+/** Header and footer of every page except the home page. */
 export function PlainShell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -17,7 +17,7 @@ export function PlainShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main id="top">{children}</main>
-      <footer className="foot mk"><div className="sheet"><span>SAWON SAHA / SEO &amp; AEO</span><a href={`mailto:${me.email}`}>{me.email}</a><a href={me.whatsapp} {...external}>WHATSAPP ↗</a><a href={me.linkedin} {...external}>LINKEDIN ↗</a><a href="#top">TOP ↑</a></div></footer>
+      <footer className="foot mk"><div className="sheet"><span>SAWON SAHA / SEO &amp; AEO</span><Link href="/portfolio/">PORTFOLIO</Link><Link href="/blog/">BLOG</Link><Link href="/contact-us/">CONTACT</Link><a href={`mailto:${me.email}`}>{me.email}</a><a href={me.whatsapp} {...external}>WHATSAPP ↗</a><a href={me.linkedin} {...external}>LINKEDIN ↗</a><a href="#top">TOP ↑</a></div></footer>
     </>
   );
 }

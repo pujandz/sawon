@@ -248,3 +248,23 @@ export const facts = {
   description: 'Who Sawon Saha is: SEO Team Lead at Algomindz in Dhaka, with work history, certifications, case results, services and contact details on one page.',
   intro: 'Sawon Saha is an SEO Team Lead and AEO specialist based in Dhaka, Bangladesh. He leads the SEO team at Algomindz and works remotely with clients in Bangladesh, the US, the UK, Canada, Australia and the UAE. His work covers technical SEO, content, link building, local SEO and answer engine optimization.',
 };
+
+export const pages = {
+  portfolio: {
+    title: 'SEO Case Studies and Portfolio: Sawon Saha',
+    description: 'Six SEO case studies by Sawon Saha: e-commerce, SaaS, local, fintech, retail and fashion. Each one shows the start, the work and the numbers after it.',
+    h: 'Six cases, with the numbers',
+    intro: 'E-commerce, SaaS, local services, fintech, retail and fashion. Every case shows where the site started, what I did and what changed.',
+  },
+  contact: {
+    title: 'Contact Sawon Saha: SEO & AEO Specialist in Dhaka',
+    description: 'Write to Sawon Saha about an SEO audit, ongoing SEO or answer engine optimization. WhatsApp, email, phone and a short project brief on one page.',
+    h: 'Let’s talk about your site',
+  },
+  blog: {
+    title: 'SEO & AEO Blog: Sawon Saha',
+    description: 'SEO and AEO reading from Sawon Saha: six case studies written out from start to result, and plain answers to common questions about search.',
+    h: 'SEO & AEO blog',
+    intro: 'New articles are coming soon. Follow me on Medium for SEO insights, or start with the case studies and answers below.',
+  },
+};
