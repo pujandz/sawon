@@ -351,7 +351,7 @@ export function Footer() {
       <nav className="fcols" aria-label="Footer">
         <div><b>GET IN TOUCH</b><a href="#contact">Let’s work →</a><a href={`mailto:${me.email}`} className="fmail">{me.email}</a><a href={me.whatsapp} {...external}>WhatsApp ↗</a><a href={mailto('CV request')}>Ask for the CV ✉</a></div>
         <div><b>THE SHEET</b><a href="#expertise">02 What I do</a><a href="#work">03 Work</a><a href="#awards">04 Credentials</a><a href="#about">06 About</a><a href="#process">07 Process</a><a href="#answers">08 Answers</a></div>
-        <div><b>CASE STUDIES</b>{cases.map((c) => <a href={`/${c.slug}/`} key={c.slug}>{c.name}</a>)}</div>
+        <div className="fc-w"><b>CASE STUDIES</b>{cases.map((c) => <a href={`/${c.slug}/`} key={c.slug}>{c.name}<i aria-hidden="true">{c.ref}</i></a>)}<a className="fc-all" href="/portfolio/">All {cases.length} cases →</a></div>
         <div><b>ELSEWHERE</b><a href="/about-me/">Facts page</a><a href="/portfolio/">Portfolio</a><a href="/blog/">Blog</a><a href="/contact-us/">Contact page</a><a href={me.linkedin} {...external}>LinkedIn ↗</a><a href={me.twitter} {...external}>X ↗</a><a href={me.quora} {...external}>Quora ↗</a><a href={me.medium} {...external}>Medium ↗</a></div>
       </nav>
       <div className="sheet"><span>SAWON SAHA / SEO &amp; AEO</span><button className="range mk" id="rangeBtn" type="button">LABEL GUN ▸ <span id="rangeRec" /></button><a href="#vl" className="hero-slip">YOUR RECEIPT ↓</a><a href="#top">TOP ↑</a></div>

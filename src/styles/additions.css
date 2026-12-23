@@ -117,13 +117,10 @@ main h1,main h3.lead{display:flow-root}
   .bar .brand::before{inset:-14px -16px}
   .bar .snd::before{inset:-14px -14px -14px -2px}
   .links a{padding:9px 11px}
-  .foot .fcols div{gap:2px}
-  .foot .fcols a{padding:8px 0}
   .fx .ul{display:inline-block;padding:4px 0}
 
   .crumb a,.foot .sheet a{position:relative}
   .crumb a::before,.foot .sheet a::before{content:"";position:absolute;inset:-12px -5px}
-  .foot > .sheet{row-gap:18px}
   .copy{padding-block:8px}
   .of-d summary{padding-block:10px}
   .fx .ul{padding:7px 0}
@@ -157,3 +154,23 @@ main h1,main h3.lead{display:flow-root}
 
 /* the case strips are drawn 2:1, so the frame is too */
 .wd-c i{aspect-ratio:2/1!important;height:auto!important}
+
+/* ---------- footer ---------- */
+.fc-w i,.fc-all{display:none}
+@media(max-width:780px){
+  /* every group is a full-width block, and all links stand in the same two columns */
+  .foot .fcols{display:block;margin-inline:16px;padding-block:0;border-top:0}
+  .foot .fcols > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:16px 0 18px;border-top:1px solid var(--ink)}
+  .foot .fcols b{grid-column:1 / -1;margin-bottom:6px;font-weight:500}
+  .foot .fcols a{width:auto;padding:10px 0;border:0;letter-spacing:.05em;white-space:nowrap}
+  .foot .fcols a.fmail,.foot > .sheet > a[href^="mailto"]{font-size:min(1em,3vw);letter-spacing:0;text-transform:none}
+  /* the cases read like an index: name on the left, number on the right; the rest are one tap away */
+  .foot .fcols .fc-w a{grid-column:1 / -1;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule)}
+  .foot .fcols .fc-w a:nth-of-type(n+7):not(.fc-all){display:none}
+  .foot .fcols .fc-w .fc-all{border-bottom:0;padding-bottom:4px;font-weight:500}
+  .fc-w i{display:block;font-style:normal;opacity:.8}
+  .foot > .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;width:auto;max-width:none;margin-inline:16px;padding:14px 0 22px;border-top:1px solid var(--ink)}
+  .foot > .sheet > *{padding:10px 0;letter-spacing:.05em;white-space:nowrap;justify-self:start}
+  .foot > .sheet > a::before{inset:0 -5px}
+  .foot > .sheet > a[href="#top"]{grid-area:1 / 2;justify-self:end}
+}
