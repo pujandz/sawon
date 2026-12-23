@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { answers, cases, facts, me, services, site, type CaseStudy } from '@/content';
+import { answers, cases, facts, me, services, site, talk, type CaseStudy } from '@/content';
 
 const PERSON = `${site.url}#person`;
 
@@ -34,6 +34,7 @@ const person = {
   worksFor: { '@type': 'Organization', name: 'Algomindz' },
   knowsAbout: ['Search engine optimization', 'Answer engine optimization', 'Technical SEO', 'On-page SEO', 'Link building', 'Local SEO', 'Keyword research', 'Structured data', 'Google AI Overviews'],
   hasCredential: certificates.map(([name, by]) => ({ '@type': 'EducationalOccupationalCredential', name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: by } })),
+  subjectOf: { '@type': 'WebPage', name: `${talk.event} speakers`, url: talk.url },
   sameAs: [me.linkedin, me.twitter, me.quora, me.medium],
 };
 const crumbs = (...list: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: [['Home', site.url], ...list].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });

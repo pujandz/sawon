@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Portrait } from '@/components/home-sections';
 import { JsonLd } from '@/components/ui';
-import { cases, facts, me, services, site } from '@/content';
+import { cases, facts, me, services, site, talk } from '@/content';
 import { aboutData, pageMeta } from '@/lib/seo';
 import { external, n2, tel } from '@/lib/text';
 
@@ -23,6 +23,9 @@ export default function AboutPage() {
           <Row k="2025 to now"><b>SEO Team Lead, Algomindz.</b> Dhaka, remote, since February 2025. AEO and data-driven SEO for clients who want to be visible in AI platforms and in search engines.</Row>
           <Row k="2022 to 2025"><b>SEO Specialist, Digitomark.</b> Dhaka, remote, March 2022 to January 2025. SEO projects end to end: strategy, technical audits, competitor analysis and client reporting.</Row>
           <Row k="2022 to 2023"><b>SEO Executive, Dcastalia Limited.</b> Dhaka, January 2022 to April 2023. SEO at a software development company.</Row>
+        </section>
+        <section><h2>Speaking</h2>
+          <Row k="2025"><b>{talk.role}, <a className="ul" href={talk.url} {...external}>{talk.event}</a>.</b> {talk.place}. {talk.title}.</Row>
         </section>
         <section><h2>Certifications</h2>
           <Row k="2022">Semrush SEO Toolkit Certification, Advanced</Row>

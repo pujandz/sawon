@@ -1,4 +1,4 @@
-import { cases, facts, me, site } from '@/content';
+import { cases, facts, me, site, talk } from '@/content';
 
 export const dynamic = 'force-static';
 
@@ -14,6 +14,10 @@ export function GET() {
 - [Portfolio](${site.url}portfolio/): all ${cases.length} case studies with their results
 - [Contact](${site.url}contact-us/): WhatsApp, email, phone and a project brief
 - [Blog](${site.url}blog/): case studies and answers to read
+
+## Speaking
+
+- [${talk.event}](${talk.url}), ${talk.place}: ${talk.role.toLowerCase()}, "${talk.title}"
 
 ## Case studies
 

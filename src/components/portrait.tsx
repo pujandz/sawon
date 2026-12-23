@@ -2,13 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 
-type Props = { drawing: string; drawingSet: string; photo: string; alt: string; width: number; height: number; sizes: string; className?: string };
+type Props = { drawing: string; drawingSet: string; photo: string; alt: string; width: number; height: number; sizes: string; className?: string; lazy?: boolean };
 
 const GRID = 64; // the heat map is small and soft; it is stretched over the picture
 const WARM = 90; // frames until the ink is back, at one frame every 40 ms
 
 /** The portrait is printed in heat-sensitive ink: rubbing it with the pointer or a finger shows the real photo, then the ink returns. */
-export function RubPortrait({ drawing, drawingSet, photo, alt, width, height, sizes, className = '' }: Props) {
+export function RubPortrait({ drawing, drawingSet, photo, alt, width, height, sizes, className = '', lazy = false }: Props) {
   const box = useRef<HTMLSpanElement>(null);
   const layer = useRef<HTMLCanvasElement>(null);
 
@@ -96,7 +96,7 @@ export function RubPortrait({ drawing, drawingSet, photo, alt, width, height, si
     <span className={`pt-sw ${className}`} ref={box}>
       {/* line art has to reach the screen untouched: the resizing service would blur the hatching */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={drawing} srcSet={drawingSet} sizes={sizes} alt={alt} width={width} height={height} decoding="async" fetchPriority="high" />
+      <img src={drawing} srcSet={drawingSet} sizes={sizes} alt={alt} width={width} height={height} decoding="async" {...(lazy ? { loading: 'lazy' } : { fetchPriority: 'high' })} />
       <canvas ref={layer} aria-hidden="true" />
     </span>
   );

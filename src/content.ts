@@ -40,6 +40,7 @@ export const hero = {
     { n: '2022—25', t: 'Digitomark', d: 'SEO SPECIALIST · DHAKA, REMOTE' },
     { n: '2022—23', t: 'Dcastalia Limited', d: 'SEO EXECUTIVE · DHAKA' },
     { group: 'SO FAR' },
+    { n: '2025', t: 'Keynote speaker', d: 'SEO X AI SUMMIT · CHITTAGONG', href: '#talk' },
     { n: '80+', t: 'SEO projects delivered', d: 'ACROSS 10+ INDUSTRIES' },
     { n: '4', t: 'Certifications', d: 'GOOGLE, SEMRUSH AND COURSERA', href: '#awards' },
   ] as ({ group: string } | { n: string; t: string; d: string; href?: string })[]),
@@ -318,6 +319,15 @@ export const cases: CaseStudy[] = [
   },
 ];
 
+// The speaker pass at the top of Credentials, and the Speaking section on the About page
+export const talk = {
+  role: 'Keynote speaker',
+  event: 'SEO X AI Summit 2025',
+  place: 'Chittagong',
+  title: 'Decoding Search Intent, Keywords, and Competitors in the Age of AI',
+  url: 'https://seoaisummit.com/2025/speakers/',
+};
+
 export const credentials = {
   rows: [
     { n: '2025', t: 'SEO Team Lead at Algomindz, current', d: 'Dhaka, remote · since February 2025', mark: 'm-sel' },
@@ -406,7 +416,7 @@ export const contact = {
 export const facts = {
   title: 'About Sawon Saha: SEO Team Lead, SEO / AEO Enthusiast',
   description: 'Who Sawon Saha is: SEO Team Lead at Algomindz in Dhaka, with work history, certifications, case results, services and contact details on one page.',
-  intro: 'Sawon Saha is an SEO Team Lead and SEO / AEO enthusiast based in Dhaka, Bangladesh. He leads the SEO team at Algomindz and works remotely with clients in Bangladesh, the US, the UK, Canada, Australia and the UAE. His work covers technical SEO, content, link building, local SEO and answer engine optimization.',
+  intro: 'Sawon Saha is an SEO Team Lead and SEO / AEO enthusiast based in Dhaka, Bangladesh. He leads the SEO team at Algomindz and works remotely with clients in Bangladesh, the US, the UK, Canada, Australia and the UAE. His work covers technical SEO, content, link building, local SEO and answer engine optimization. He was a keynote speaker at SEO X AI Summit 2025 in Chittagong.',
 };
 
 export const pages = {

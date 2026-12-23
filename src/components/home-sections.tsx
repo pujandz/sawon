@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { about, answers, cases, contact, credentials, hero, marks, me, process as work, recommendations, services } from '@/content';
+import { about, answers, cases, contact, credentials, hero, marks, me, process as work, recommendations, services, talk } from '@/content';
 import { asset } from '@/lib/asset';
 import { external, mailto, n2, tel } from '@/lib/text';
 import { BriefForm } from './brief-form';
@@ -172,11 +172,30 @@ export function Work() {
 }
 
 /* ---------- 04 ---------- */
+/** The speaker pass, a sibling of the Search Pass in the hero. */
+function Talk() {
+  return (
+    <article className="talk" id="talk">
+      <span className="pass-slot" aria-hidden="true" />
+      <div className="pass-top mk"><span>SPEAKER PASS</span><span>2025</span></div>
+      <div className="talk-v">
+        <RubPortrait lazy photo="/media/sawon-cutout.webp" drawing="/media/sawon-drawing-900.png" drawingSet="/media/sawon-drawing-480.png 480w, /media/sawon-drawing-900.png 900w" sizes="(max-width: 600px) 88vw, 300px" alt={`${me.name}, ${talk.role.toLowerCase()} at ${talk.event}`} width={1080} height={1080} />
+      </div>
+      <div className="talk-b">
+        <p className="talk-r mk">{talk.role}</p>
+        <h3 className="talk-t">{talk.title}</h3>
+        <dl className="talk-f mk"><div><dt>EVENT</dt><dd>{talk.event}</dd></div><div><dt>PLACE</dt><dd>{talk.place}</dd></div></dl>
+        <a className="cta mk" href={talk.url} {...external}>SEE THE SPEAKERS <Arrow>↗</Arrow></a>
+      </div>
+    </article>
+  );
+}
 export function Credentials() {
   return (
     <section className="field" id="awards">
       <div className="sheet grid">
         <div className="aw">
+          <Talk />
           {credentials.rows.map((r) => <div className="aw-l" key={r.t}><span className="n mk">{r.n}</span><Icon id={r.mark} /><span>{r.t}<em>{r.d}</em></span></div>)}
         </div>
         <div className="aw-side mk" data-plx="0.14"><div>04</div><h2 className="sh" style={{ marginBottom: 16 }}>CREDENTIALS</h2><div className="stamp">{credentials.stamps.map((s) => <span key={s}>{s}</span>)}</div></div>
