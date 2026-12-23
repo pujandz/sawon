@@ -7,8 +7,6 @@ html.lenis{scroll-behavior:auto!important}
 .ch{margin:0;font:inherit;letter-spacing:inherit}
 h3.lead,h2.lead{font-weight:inherit;margin-top:0}
 .ul{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.aw-f h3.aw-fh{font:inherit;letter-spacing:inherit;margin:8px 0 0}
-.tb{gap:6px 0!important}.tb span:not(:last-child)::after{content:"·";margin:0 9px;opacity:.6}
 
 .case{overflow-x:hidden}
 
@@ -77,3 +75,19 @@ h3.lead,h2.lead{font-weight:inherit;margin-top:0}
 .fx .of{margin-top:10px}
 @media(max-width:780px){.pf{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.pf-c img{transition:none}.pf-c:hover img{transform:none}}
+
+/* trusted by: one box per company, the logo comes up under the pointer */
+.tb{grid-column:1 / -1;margin-top:44px}
+.tb-g{list-style:none;margin:0;padding:1px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--ink)}
+.tb-g li{position:relative;display:grid;place-items:center;height:92px;padding:8px 10px;overflow:hidden;background:var(--paper);text-align:center;line-height:1.5;transition:background .25s}
+.tb-g span{transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.tb-g img{position:absolute;inset:0;margin:auto;width:74%;height:62%;object-fit:contain;opacity:0;transform:translateY(10px) scale(.94);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.tb-g li:focus{outline:0}
+@media(hover:hover){.tb-g li:hover{background:#fff}.tb-g li:hover span{opacity:0;transform:translateY(-10px)}.tb-g li:hover img{opacity:1;transform:none}}
+@media(hover:none){.tb-g li{cursor:pointer}.tb-g li:focus{background:#fff}.tb-g li:focus span{opacity:0;transform:translateY(-10px)}.tb-g li:focus img{opacity:1;transform:none}}
+/* the drawn cursor and its counter would cover the logo, so the plain arrow is used here */
+@media(hover:hover) and (pointer:fine){html.has-cur .tb-g,html.has-cur .tb-g *{cursor:default!important}body:has(.tb-g:hover) :is(#cur,#amm){opacity:0!important}}
+@media(max-width:1100px){.tb-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:780px){.tb-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.tb-g{grid-template-columns:repeat(2,minmax(0,1fr))}.tb-g li{height:66px}}
+@media(prefers-reduced-motion:reduce){.tb-g span,.tb-g img{transition:none;transform:none!important}}

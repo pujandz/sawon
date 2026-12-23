@@ -180,9 +180,22 @@ export function Credentials() {
       <div className="sheet grid">
         <div className="aw">
           {credentials.rows.map((r) => <div className="aw-l" key={r.t}><span className="n mk">{r.n}</span><Icon id={r.mark} /><span>{r.t}<em>{r.d}</em></span></div>)}
-          <div className="aw-f mk"><h3 className="aw-fh">TRUSTED BY</h3><div className="tb">{credentials.trusted.map((t) => <Fragment key={t}><span>{t}</span>{' '}</Fragment>)}</div></div>
         </div>
         <div className="aw-side mk" data-plx="0.14"><div>04</div><h2 className="sh" style={{ marginBottom: 16 }}>CREDENTIALS</h2><div className="stamp">{credentials.stamps.map((s) => <span key={s}>{s}</span>)}</div></div>
+        <div className="tb">
+          <div className="lg-h mk"><h3 className="sh">TRUSTED BY</h3><span className="hint-h">HOVER A NAME TO SEE ITS LOGO</span><span className="hint-t">TAP A NAME TO SEE ITS LOGO</span></div>
+          <ul className="tb-g mk">
+            {credentials.trusted.map(([name, logo]) => (
+              // focusable so that a tap can bring up the logo; not a tab stop, because the logo adds nothing to the name
+              <li key={name} tabIndex={-1}>
+                <span>{name}</span>
+                {/* small files already, and SVG among them */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/media/brands/${logo}`} alt="" loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

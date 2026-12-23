@@ -1157,10 +1157,6 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .of-d[open]>summary{opacity:.6}
 .of-d .of{margin-top:16px}
 /* featured and talks under the awards */
-.aw-f{margin-top:28px;padding-top:16px;border-top:1px dashed var(--ink);display:grid;gap:8px}
-.aw-fh{opacity:.6;margin-top:8px}
-.aw-f>div:not(.aw-fh){display:flex;flex-wrap:wrap;gap:6px 18px}
-.aw-f a{color:inherit}
 /* ---------- order form: the quickest way to write ---------- */
 .of{margin-top:40px;max-width:560px;border:1.5px solid var(--ink);padding:16px 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;background:#F5F3EE}
 .of-h{grid-column:1 / -1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:500;border-bottom:1px dashed var(--ink);padding-bottom:10px}

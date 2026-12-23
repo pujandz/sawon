@@ -180,7 +180,19 @@ export const credentials = {
     { n: 'CERT', t: 'Introduction to Search Engine Optimization, certified', d: 'Coursera', mark: 'm-awd' },
   ],
   stamps: ['GOOGLE ×1', 'SEMRUSH ×1', 'COURSERA ×2'],
-  trusted: ['Mir Group', 'Banglalink', 'Greendelta Insurance', 'United Hospital', 'Haier', 'Shanta Holdings', 'Concord Real Estate', 'Anwar Landmark', 'Rangs eMart', 'Truck Lagbe', 'PFEC Global', 'Ventura Properties', 'Usha', 'Shomvob', 'Union Limited', 'Cubic', 'JCX', 'GMQ Global', 'Skillup Education', 'RITZ', 'Nova Care', 'Nilas Property', 'Norman', 'Accousource', 'Tripbooking', 'Citymash', 'Dr. Lubna Mariam', 'Dubai Buggy Adventure', 'Juteque', 'KHL', 'Little Squify', 'Lazeez Bazar', 'Meteors', 'Seraphic', 'Shaggy Bedding', 'Vape Dream Hub', 'All Basic Care', 'Khanakber', 'Welkin Aviation', 'NuMi Aesthetics'],
+  // name, and its logo in public/media/brands
+  trusted: [
+    ['Mir Group', 'mir-group.svg'], ['Banglalink', 'banglalink.png'], ['Greendelta Insurance', 'greendelta.png'], ['United Hospital', 'united-hospital.png'],
+    ['Haier', 'haier.webp'], ['Shanta Holdings', 'shanta-holdings.webp'], ['Concord Real Estate', 'concord.svg'], ['Anwar Landmark', 'anwar-landmark.svg'],
+    ['Rangs eMart', 'rangs-emart.png'], ['Truck Lagbe', 'truck-lagbe.png'], ['PFEC Global', 'pfec.webp'], ['Ventura Properties', 'ventura.png'],
+    ['Usha', 'usha.png'], ['Shomvob', 'shomvob.png'], ['Union Limited', 'union-limited.png'], ['Cubic', 'cubic.png'],
+    ['JCX', 'jcx.png'], ['GMQ Global', 'gmq.png'], ['Skillup Education', 'skillup.png'], ['RITZ', 'ritz.png'],
+    ['Nova Care', 'nova-care.png'], ['Nilas Property', 'nilas-property.png'], ['Norman', 'norman.png'], ['Accousource', 'accousource.png'],
+    ['Tripbooking', 'tripbooking.png'], ['Citymash', 'citymash.png'], ['Dr. Lubna Mariam', 'dr-lubna-mariam.png'], ['Dubai Buggy Adventure', 'dubai-buggy.png'],
+    ['Juteque', 'juteque.png'], ['KHL', 'khl.png'], ['Little Squify', 'little-squify.png'], ['Lazeez Bazar', 'lazeez-bazar.png'],
+    ['Meteors', 'meteors.png'], ['Seraphic', 'seraphic.png'], ['Shaggy Bedding', 'shaggy-bedding.png'], ['Vape Dream Hub', 'vape-dream-hub.png'],
+    ['All Basic Care', 'all-basic-care.png'], ['Khanakber', 'khanakber.png'], ['Welkin Aviation', 'welkin-aviation.png'], ['NuMi Aesthetics', 'numi-aesthetics.webp'],
+  ],
 };
 
 // Word for word from sawonsaha.com/about-me
