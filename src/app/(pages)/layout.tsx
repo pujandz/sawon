@@ -5,7 +5,7 @@ import { PageMotion } from '@/components/page-motion';
 import { PlainShell } from '@/components/plain-shell';
 import { device } from '@/lib/boot';
 
-export const viewport: Viewport = { themeColor: '#D52D29' };
+export const viewport: Viewport = { themeColor: '#6C5DFA' };
 
 export default function PagesLayout({ children }: { children: ReactNode }) {
   return (

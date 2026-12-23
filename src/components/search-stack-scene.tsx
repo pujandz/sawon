@@ -7,7 +7,7 @@ import type { Group } from 'three';
 import { gsap, ScrollTrigger } from '@/motion/gsap';
 import styles from './search-stack.module.css';
 
-const INK = '#D52D29', PAPER = '#EBEAE5', SOFT = '#E3A9A2', COUNT = 9, GAP = 0.42;
+const INK = '#6C5DFA', PAPER = '#EBEAE5', SOFT = '#B9B2F3', COUNT = 9, GAP = 0.42;
 const slotY = (slot: number) => ((COUNT - 1) / 2 - slot) * GAP;
 const ease = gsap.parseEase('power2.inOut'), out = gsap.parseEase('power3.out');
 const part = (p: number, from: number, to: number) => gsap.utils.clamp(0, 1, (p - from) / (to - from));

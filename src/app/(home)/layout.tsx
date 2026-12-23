@@ -3,7 +3,7 @@ import type { Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { boot } from '@/lib/boot';
 
-export const viewport: Viewport = { themeColor: '#D52D29' };
+export const viewport: Viewport = { themeColor: '#6C5DFA' };
 
 /** The home sheet has its own page shell: moving to or from the plain pages is a full page load, which gives its effects a clean start and end. */
 export default function HomeLayout({ children }: { children: ReactNode }) {
