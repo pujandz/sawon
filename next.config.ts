@@ -2,6 +2,27 @@ import type { NextConfig } from 'next';
 
 const assets = process.env.NEXT_PUBLIC_ASSET_URL;
 
+const dev = process.env.NODE_ENV === 'development', store = assets ? [new URL(assets).origin] : [];
+// Google Tag Manager, Analytics and their preview mode. A new kind of tag (Meta, Hotjar, LinkedIn) needs its addresses added here, or browsers block it.
+const google = ['https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.g.doubleclick.net', 'https://*.google.com'];
+/** What a browser may load on this site, and where it may send data. Everything else is refused.
+ *  Inline scripts stay allowed, because the pages are built ahead of time and each carries its own. */
+const rules = Object.entries({
+  'default-src': ["'self'"],
+  'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : []), 'https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://tagmanager.google.com'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://*.googletagmanager.com', 'https://tagmanager.google.com', 'https://fonts.googleapis.com'],
+  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+  'img-src': ["'self'", 'data:', 'blob:', ...google, 'https://*.gstatic.com', ...store],
+  'media-src': ["'self'", 'blob:', ...store],
+  'connect-src': ["'self'", ...google, ...store],
+  'frame-src': ["'self'", 'https://*.googletagmanager.com', 'https://td.doubleclick.net'],
+  'worker-src': ["'self'", 'blob:'],
+  'object-src': ["'none'"],
+  'base-uri': ["'self'"],
+  'form-action': ["'self'"],
+  'frame-ancestors': ["'self'"],
+}).map(([name, from]) => `${name} ${from.join(' ')}`).join('; ');
+
 const config: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
@@ -18,7 +39,7 @@ const config: NextConfig = {
   },
   async headers() {
     return [
-      { source: '/:path*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
+      { source: '/:path*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }, { key: 'Content-Security-Policy', value: rules }, { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' }] },
       { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/media/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
     ];
