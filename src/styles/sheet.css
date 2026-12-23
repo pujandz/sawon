@@ -1019,7 +1019,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 @media(max-width:520px){.lg-c{padding:12px 12px 14px}.lg-f{transform:scale(.88)}.lg-d{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.lg-g *{animation:none!important}.lg-tk{transform:none}.lg-band{transform:skewX(-18deg) translateX(40%)}}
 @media(prefers-reduced-motion:reduce){.vl-tab,.vl-tab i,.vl-btn.go::before{animation:none}.ach-t{transition:none}}
-/* ---------- about: the portrait is a staff pass on a lanyard. It shows an engraved drawing; the pointer brings up the real photo; holding it on the face stamps FACE ID APPROVED ---------- */
+/* ---------- about: the portrait is a staff pass on a lanyard. It is an engraved drawing in heat-sensitive ink; rubbing it shows the real photo; holding the pointer on the face stamps FACE ID APPROVED ---------- */
 .op.pass{width:min(100%,640px);margin:0 0 44px;perspective:1100px;position:relative;padding-top:38px}
 .pass-strap{position:absolute;left:0;right:0;top:-102px;height:130px;z-index:0;pointer-events:none}
 .pass-strap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}

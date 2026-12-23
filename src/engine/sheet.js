@@ -1516,7 +1516,7 @@ export function startSheet(opts){
       var ps = document.getElementById('pass'), ov = ps && ps.querySelector('.op-v'), at = 0; if(!ov) return;
       ov.addEventListener('pointerenter', function(e){ if(e.pointerType !== 'mouse') return; clearTimeout(at); at = setTimeout(function(){ ps.classList.add('aim'); }, 500); });
       ov.addEventListener('pointerleave', function(){ clearTimeout(at); at = setTimeout(function(){ ps.classList.remove('aim'); }, 2200); });
-      /* mouse only: while the photo is on screen and nobody has shot yet, the two hint lines take turns (hover, then label gun) */
+      /* mouse only: while the photo is on screen and nobody has shot yet, the two hint lines take turns (rub, then label gun) */
       if(window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         var vis = false, alt = 0; try{ new IntersectionObserver(function(en){ vis = en[0].isIntersecting; }, { threshold: .4 }).observe(ps); }catch(err){ vis = true; }
         setInterval(function(){ if(!vis || document.hidden || ps.classList.contains('fired') || ps.classList.contains('aim')) { ps.classList.remove('alt'); return; } alt = alt ? 0 : 1; ps.classList.toggle('alt', !!alt); }, 3600);
@@ -1573,7 +1573,7 @@ export function startSheet(opts){
       ['seals', 'SEAL COLLECTOR', 'stamped 5 credentials', 'm-awd'],
       ['copy', 'COPYCAT', 'copied something', 'm-ref'],
       ['contact', 'CONTACT MADE', 'took the email address', 'm-ref'],
-      ['face', 'FACE CONTROL', 'met the real face behind the drawing', 'm-loc'],
+      ['face', 'FACE CONTROL', 'warmed the ink on the photo', 'm-loc'],
       ['press', 'PRINTED', 'printed a receipt', 'm-ref']
     ];
     var V = window.__visit = { t0: Date.now(), seen: [], clicks: 0, depth: 0, seals: [], got: [], list: A };
@@ -1791,7 +1791,7 @@ export function startSheet(opts){
 
   })();
 
-  /* ---- staff pass: face control on the portrait, a swing on the lanyard. The drawing and the photo swap in components/portrait.tsx ---- */
+  /* ---- staff pass: face control on the portrait, a swing on the lanyard. The heat-sensitive ink is in components/portrait.tsx ---- */
   (function(){
     var pass = document.getElementById('pass'); if(!pass) return;
     var card = pass.querySelector('.pass-card'), box = pass.querySelector('.op-v');
@@ -2174,10 +2174,24 @@ export function startSheet(opts){
   window.addEventListener('resize', tick);
   tick();
 
-/* phones: a tap on the drawing shows the real photo (components/portrait.tsx), so the hint says so */
+/* phones get their own game: a tap on the portrait leaves an ink stamp, a swipe still rubs the photo */
   (function(){
+    if(!window.matchMedia('(hover: none)').matches) return;
+    var opv = document.querySelector('.op-v'); if(!opv) return;
+    var MARKS = ['m-sel', 'm-awd', 'm-ss', 'm-typ', 'm-brd', 'm-gen', 'm-3d', 'm-loc'], sx = 0, sy = 0, st = 0;
     var ha = document.querySelector('.pass-hint .ph-a');
-    if(ha && window.matchMedia('(hover: none)').matches) ha.textContent = '◍ TAP THE DRAWING TO MEET THE REAL ME';
+    if(ha){ ha.textContent = '◍ RUB THE PHOTO OR TAP TO STAMP IT'; }
+    opv.addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+    opv.addEventListener('touchend', function(e){
+      var t = e.changedTouches[0]; if(Math.hypot(t.clientX - sx, t.clientY - sy) > 10 || Date.now() - st > 400) return;
+      var r = opv.getBoundingClientRect(), h = document.createElement('i'); h.className = 'hole';
+      h.style.left = ((t.clientX - r.left) / r.width * 100).toFixed(2) + '%'; h.style.top = ((t.clientY - r.top) / r.height * 100).toFixed(2) + '%';
+      h.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(1) + 'deg');
+      if(Math.random() < 0.15){ h.className = 'hole word mk'; h.textContent = 'APPROVED'; }
+      else h.innerHTML = '<svg viewBox="0 0 32 32"><use href="#' + MARKS[Math.floor(Math.random() * MARKS.length)] + '"/></svg>';
+      opv.appendChild(h); var all = opv.querySelectorAll('.hole'); if(all.length > 40) all[0].remove();
+      if(window.__sfx) __sfx('gun'); if(navigator.vibrate) navigator.vibrate(12);
+    }, { passive: true });
   })();
 
 /* the sheet shows the next step: a thin red outline on whatever to do now, name first, then the profession. it goes away as soon as it is done */

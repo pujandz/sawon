@@ -4,7 +4,7 @@ import { asset } from '@/lib/asset';
 import { external, mailto, n2, tel } from '@/lib/text';
 import { BriefForm } from './brief-form';
 import { BoltIn, BoltOut, CvStamp, InkFilter, LegendCards, PassStamp, PassStrap, PreRegister, PreStamp, ProcessFlow, ReceiptSlot, SoundButton } from './drawings';
-import { PortraitSwap } from './portrait';
+import { RubPortrait } from './portrait';
 import { SearchStack } from './search-stack';
 import { Arrow, Barcode, Icon, Side } from './ui';
 
@@ -61,13 +61,13 @@ function SearchPass() {
         <span className="pass-slot" aria-hidden="true" />
         <div className="pass-top mk"><span>SS-2026 · SEARCH PASS</span><span># 0001</span></div>
         <div className="op-v">
-          <PortraitSwap photo="/media/sawon-cutout.webp" drawing="/media/sawon-drawing-900.png" drawingSet="/media/sawon-drawing-480.png 480w, /media/sawon-drawing-900.png 900w, /media/sawon-drawing-1304.png 1304w" sizes="(max-width: 600px) 88vw, 400px" alt={`${me.name}, engraved portrait`} width={1080} height={1080} />
+          <RubPortrait photo="/media/sawon-cutout.webp" drawing="/media/sawon-drawing-900.png" drawingSet="/media/sawon-drawing-480.png 480w, /media/sawon-drawing-900.png 900w, /media/sawon-drawing-1304.png 1304w" sizes="(max-width: 600px) 88vw, 400px" alt={`${me.name}, engraved portrait`} width={1080} height={1080} />
         </div>
         <figcaption className="pass-f mk">
           <h1 className="pass-n"><span className="pn-n">{me.name}</span> <span className="pn-r">{me.role}</span> <span className="pn-r2">{me.role2}</span></h1>
           {hero.pass.map(([k, v]) => <Fragment key={k}><b>{k} </b><span>{v}</span></Fragment>)}
         </figcaption>
-        <div className="pass-hint mk"><span className="ph-a">◍ HOVER OVER THE DRAWING TO MEET THE REAL ME</span><span className="ph-b">✳ CLICK AND HOLD: LABEL GUN</span></div>
+        <div className="pass-hint mk"><span className="ph-a">◍ RUB THE PHOTO: THE INK IS HEAT-SENSITIVE</span><span className="ph-b">✳ CLICK AND HOLD: LABEL GUN</span></div>
         <div className="pass-bc"><Barcode code="SS-0001" /></div>
         <div className="pass-stamp" aria-hidden="true"><PassStamp /></div>
       </div>
@@ -357,5 +357,5 @@ export function Footer() {
   );
 }
 
-export const Portrait = () => <PortraitSwap className="pt-a" photo="/media/faces/sawon-cutout.webp" drawing="/media/faces/sawon-drawing-960.png" drawingSet="/media/faces/sawon-drawing-480.png 480w, /media/faces/sawon-drawing-960.png 960w" sizes="(max-width: 780px) 92vw, 420px" alt="Portrait of Sawon Saha" width={640} height={707} />;
+export const Portrait = () => <RubPortrait className="pt-a" photo="/media/faces/sawon-cutout.webp" drawing="/media/faces/sawon-drawing-960.png" drawingSet="/media/faces/sawon-drawing-480.png 480w, /media/faces/sawon-drawing-960.png 960w" sizes="(max-width: 780px) 92vw, 420px" alt="Portrait of Sawon Saha" width={640} height={707} />;
 export { Rule };
