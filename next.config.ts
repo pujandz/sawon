@@ -32,9 +32,9 @@ const config: NextConfig = {
     remotePatterns: assets ? [new URL(`${assets.replace(/\/$/, '')}/**`)] : [],
   },
   experimental: { globalNotFound: true },
-  // the first six demo cases are gone; their addresses lead to the real ones
+  // cases that are gone: six early demos and one real case. Their addresses lead to the list
   async redirects() {
-    return ['ecommerce-seo-recovery', 'saas-brand-authority', 'local-service-maps-ranking', 'fintech-content-strategy', 'bangladesh-retail-local-seo', 'fashion-ecommerce-growth']
+    return ['ecommerce-seo-recovery', 'saas-brand-authority', 'local-service-maps-ranking', 'fintech-content-strategy', 'bangladesh-retail-local-seo', 'fashion-ecommerce-growth', 'insurance-hack-recovery']
       .flatMap((slug) => [`/works/${slug}/`, `/${slug}/`]).map((source) => ({ source, destination: '/portfolio/', permanent: true }));
   },
   async headers() {

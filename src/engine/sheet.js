@@ -656,7 +656,6 @@ export function startSheet(opts){
     'case-mybl-app-store-optimization': '<path d="M9 3.5 H23 V28.5 H9 Z M14 25 H18"/><path d="M12.5 16 L16 12 L19.5 16 M16 12 V20.5"/>',
     'case-cement-brand-seo': '<path d="M4 7 H28 V25 H4 Z M4 13 H28 M4 19 H28 M16 7 V13 M10 13 V19 M22 13 V19 M16 19 V25"/>',
     'case-hospital-seo': '<path d="M12 4 H20 V12 H28 V20 H20 V28 H12 V20 H4 V12 H12 Z"/>',
-    'case-insurance-hack-recovery': '<path d="M16 3.5 L27 7.5 V15 C27 22 22 26.5 16 28.5 C10 26.5 5 22 5 15 V7.5 Z"/><path d="M11 15.5 L15 19.5 L21.5 12"/>',
     'case-green-delta-insurance-seo': '<path d="M7 4 H20 L25 9 V28 H7 Z M20 4 V9 H25"/><path d="M11 14 H21 M11 18.5 H21 M11 23 H17"/>',
     'case-jcx-developments-seo': '<path d="M5 28 V11 H15 V28 M15 28 V4 H27 V28 M3 28 H29"/><path d="M19 9 H23 M19 14 H23 M19 19 H23 M8.5 16 H11.5 M8.5 21 H11.5"/>',
     'case-ritz-restaurant-local-seo': '<path d="M9 4 V12 M6 4 V10 A3 3 0 0 0 12 10 V4 M9 13 V28 M22 28 V4 C18.5 6 17.5 11 18 17 H22"/>',
