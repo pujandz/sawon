@@ -61,7 +61,7 @@ function SearchPass() {
         <span className="pass-slot" aria-hidden="true" />
         <div className="pass-top mk"><span>SS-2026 · SEARCH PASS</span><span># 0001</span></div>
         <div className="op-v">
-          <video src="/media/sawon-hd.mp4" poster="/media/sawon-hd.jpg" autoPlay muted loop playsInline preload="auto" aria-label={`${me.name}, portrait`} />
+          <video src="/media/sawon-portrait.mp4" poster="/media/sawon-portrait.jpg" autoPlay muted loop playsInline preload="auto" aria-label={`${me.name}, portrait`} />
           <canvas className="op-ht" aria-hidden="true" />
           <span className="op-loupe mk" aria-hidden="true">INSPECT</span>
         </div>
@@ -153,7 +153,7 @@ export function Work() {
           <div className="reg">
             <div className="wk-key mk" aria-label="Key to the marks"><span className="wk-kh">KEY</span>{marks.map(([m, t]) => <span className="wk-k" key={m}><Icon id={m} /><span>{t}</span></span>)}</div>
             {cases.map((c, i) => (
-              <a className="job" key={c.slug} href={`/works/${c.slug}/`} data-hash={c.slug} data-case={c.slug} data-ref={c.ref} data-name={c.name} data-year={c.time} data-mark={c.mark} data-fact={c.fact} data-video={asset(`/media/${c.slug}.mp4`)}>
+              <a className="job" key={c.slug} href={`/${c.slug}/`} data-open={c.slug} data-case={c.slug} data-ref={c.ref} data-name={c.name} data-year={c.time} data-mark={c.mark} data-fact={c.fact} data-video={asset(`/media/${c.slug}.mp4`)}>
                 <span className="n mk">[{n2(i + 1)}]</span>
                 {/* 240 px thumbnails are already small WebP files */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -249,7 +249,7 @@ export function About() {
                   <div className="cvd-art" aria-hidden="true">
                     {/* read pixel by pixel to print the face in 0s and 1s, so it stays a plain picture from this site */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/media/faces/sawon.jpg" alt="" width={640} height={707} loading="lazy" decoding="async" />
+                    <img src="/media/faces/sawon-saha.jpg" alt="" width={640} height={707} loading="lazy" decoding="async" />
                     <div className="cvd-bcw"><div className="cvd-cmd">&gt; RENDER &quot;SAWON SAHA&quot; --BIN</div><Barcode code="SS-0001" /><div className="cvd-no">* SS-0001 *</div></div>
                   </div>
                   <a className="cvd-b" href={mailto('CV request')}><span>ASK FOR THE CV</span><span>EMAIL ✉</span></a>
@@ -268,7 +268,7 @@ export function About() {
 const nameOf = Object.fromEntries(cases.map((c) => [c.slug, c.name]));
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 /** The stage panel is filled by engine/sheet.js; "Seen in" holds links, so it travels as HTML built from content.ts. */
-export const stageData = work.stages.map(({ t, d, g, s }) => ({ t, d, g, s: s ? `${s.map((q) => `<a href="#${q}">${escape(nameOf[q])}</a>`).join(', ')}.` : 'Every project.' }));
+export const stageData = work.stages.map(({ t, d, g, s }) => ({ t, d, g, s: s ? `${s.map((q) => `<a href="/${q}/" data-open="${q}">${escape(nameOf[q])}</a>`).join(', ')}.` : 'Every project.' }));
 
 export function Process() {
   const [first] = work.stages;
@@ -351,7 +351,7 @@ export function Footer() {
       <nav className="fcols" aria-label="Footer">
         <div><b>GET IN TOUCH</b><a href="#contact">Let’s work →</a><a href={`mailto:${me.email}`} className="fmail">{me.email}</a><a href={me.whatsapp} {...external}>WhatsApp ↗</a><a href={mailto('CV request')}>Ask for the CV ✉</a></div>
         <div><b>THE SHEET</b><a href="#expertise">02 What I do</a><a href="#work">03 Work</a><a href="#awards">04 Credentials</a><a href="#about">06 About</a><a href="#process">07 Process</a><a href="#answers">08 Answers</a></div>
-        <div><b>CASE STUDIES</b>{cases.map((c) => <a href={`/works/${c.slug}/`} key={c.slug}>{c.name}</a>)}</div>
+        <div><b>CASE STUDIES</b>{cases.map((c) => <a href={`/${c.slug}/`} key={c.slug}>{c.name}</a>)}</div>
         <div><b>ELSEWHERE</b><a href="/about-me/">Facts page</a><a href="/portfolio/">Portfolio</a><a href="/blog/">Blog</a><a href="/contact-us/">Contact page</a><a href={me.linkedin} {...external}>LinkedIn ↗</a><a href={me.twitter} {...external}>X ↗</a><a href={me.quora} {...external}>Quora ↗</a><a href={me.medium} {...external}>Medium ↗</a></div>
       </nav>
       <div className="sheet"><span>SAWON SAHA / SEO &amp; AEO</span><button className="range mk" id="rangeBtn" type="button">LABEL GUN ▸ <span id="rangeRec" /></button><a href="#vl" className="hero-slip">YOUR RECEIPT ↓</a><a href="#top">TOP ↑</a></div>
@@ -359,5 +359,5 @@ export function Footer() {
   );
 }
 
-export const Portrait = () => <Image src="/media/faces/sawon.jpg" width={640} height={707} alt="Portrait of Sawon Saha" sizes="(max-width: 780px) 260px, 420px" preload />;
+export const Portrait = () => <Image src="/media/faces/sawon-saha.jpg" width={640} height={707} alt="Portrait of Sawon Saha" sizes="(max-width: 780px) 260px, 420px" preload />;
 export { Rule };

@@ -55,7 +55,6 @@ export function startSheet(opts){
       /* reduced motion hides the loader, so it must not lock the scroll either */
       if(reduce && !force){ root.classList.add('ready'); return; }
 
-      if(!force && location.hash.length > 1 && document.getElementById('case-' + location.hash.slice(1))){ root.classList.add('ready'); return; }
       var box = document.createElement('div'); box.innerHTML = TPL;
       var pre = box.firstElementChild; document.body.insertBefore(pre, document.body.firstChild);
       pre.hidden = false; root.style.overflow = 'hidden';
@@ -311,7 +310,7 @@ export function startSheet(opts){
         }
         svg.appendChild(ev);
         var hud = document.createElement('div'); hud.className = 'ink-hud mk'; hud.setAttribute('aria-hidden', 'true');
-        hud.innerHTML = '<span><b>INK </b><i class="h1">00</i>%</span><span><b>PRINTED </b><i class="h2">00</i>/' + ('0' + document.querySelectorAll('#work .job').length).slice(-2) + '</span>';
+        hud.innerHTML = '<span><b>INK </b><i class="h1">00</i>%</span><span><b>PRINTED </b><i class="h2">00</i>/' + ('0' + Math.min(6, document.querySelectorAll('#work .job').length)).slice(-2) + '</span>';
         svg.parentNode.appendChild(hud);
       }
       var origin = path('main origin', drip);
@@ -349,11 +348,13 @@ export function startSheet(opts){
   var IMAP = (function(){
     var stick = document.querySelector('.strike:not(.strike--out) .strike-stick'); if(!stick) return null;
     var hud = document.createElement('div'); hud.className = 'ink-hud mk'; hud.setAttribute('aria-hidden', 'true');
-    hud.innerHTML = '<span><b>INK </b><i class="h1">00</i>%</span><span><b>PRINTED </b><i class="h2">00</i>/' + ('0' + document.querySelectorAll('#work .job').length).slice(-2) + '</span>';
+    hud.innerHTML = '<span><b>INK </b><i class="h1">00</i>%</span><span><b>PRINTED </b><i class="h2">00</i>/' + ('0' + Math.min(6, document.querySelectorAll('#work .job').length)).slice(-2) + '</span>';
     stick.appendChild(hud);
 
     var rows = [], wk = document.getElementById('work');
     if(wk){ var stop = false; wk.querySelectorAll('.job, .reg .mk').forEach(function(el){ if(stop) return; if(!el.classList.contains('job')){ return; } rows.push(el); }); }
+    /* the ink names the first six cases; the full list is right below it */
+    rows = rows.slice(0, 6);
     var W = rows.map(function(r, i){
       var tn = r.querySelector('.t') || r, t = [].slice.call(tn.childNodes).filter(function(n){ return !(n.classList && n.classList.contains('res')); }).map(function(n){ return n.textContent; }).join('').replace(/[✧✦★☆]/g, '').trim(), c = (r.querySelector('.c') || {}).textContent || '';
       return [('0' + (i + 1)).slice(-2), t, r.getAttribute('data-ref') || '', c.replace(/\s+/g, ' ').trim().toUpperCase(), r.getAttribute('data-fact') || '', r.getAttribute('data-case') || '', r];
@@ -365,7 +366,7 @@ export function startSheet(opts){
       if(top) box.setAttribute('aria-hidden', 'true'); else box.setAttribute('aria-label', 'Selected work, printed by the ink');
       var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); box.appendChild(svg);
       var labs = W.map(function(w){
-        var a = document.createElement('a'); a.className = 'w'; a.href = w[5] ? '#' + w[5] : (w[6].getAttribute('href') || '#'); if(!w[5]){ a.target = '_blank'; a.rel = 'noopener'; } if(top) a.tabIndex = -1;
+        var a = document.createElement('a'); a.className = 'w'; a.href = w[6].getAttribute('href') || '#'; if(w[5]) a.dataset.open = w[5]; if(!w[5]){ a.target = '_blank'; a.rel = 'noopener'; } if(top) a.tabIndex = -1;
         a.innerHTML = '<span class="n">[' + w[0] + ']</span> <span class="t">' + w[1] + '</span><br><span class="c">REF ' + w[2] + ' · ' + w[3] + '</span>' + (w[4] ? '<span class="f">◦ ' + w[4] + '</span>' : '');
         box.appendChild(a); return a;
       });
@@ -650,12 +651,21 @@ export function startSheet(opts){
   /* ---- crosshair cursor: grows on anything live, turns paper over red ---- */
   /* print-shop tools, one per case: a metal sort, halftone dots, an ink drop, crop marks, a colour bar, a squeegee, a rubber stamp, film perforation, a brayer, a loupe, a numbering wheel, a foil star, a pen nib */
   var CUR = {
-    'case-ecommerce-seo-recovery': '<path d="M7 11 H25 L23.5 27 H8.5 Z M12 11 V8.5 A4 4 0 0 1 20 8.5 V11"/><path d="M12 21.5 L16 17.5 L20 21.5"/>',
-    'case-saas-brand-authority': '<path d="M4 27 V21 H11 V15.5 H18 V10 H25 V4.5 M4 27 H28"/><path d="M21.5 7.5 L25 4 L28.5 7.5"/>',
-    'case-local-service-maps-ranking': '<path d="M16 28.5 C16 28.5 7 18.8 7 12.6 A9 9 0 0 1 25 12.6 C25 18.8 16 28.5 16 28.5 Z"/><circle cx="16" cy="12.6" r="3.2" fill="currentColor"/>',
-    'case-fintech-content-strategy': '<path d="M7 4 H20 L25 9 V28 H7 Z M20 4 V9 H25"/><path d="M11 14 H21 M11 18.5 H21 M11 23 H17"/>',
-    'case-bangladesh-retail-local-seo': '<path d="M5 13 L7.5 5.5 H24.5 L27 13 Z M7.5 13 V27 H24.5 V13 M13 27 V19 H19 V27"/><path d="M12 5.5 V13 M20 5.5 V13"/>',
-    'case-fashion-ecommerce-growth': '<path d="M16 12 V10.4 A2.8 2.8 0 1 0 13.2 7.6 M16 12 L27.4 21 A1.9 1.9 0 0 1 26.2 24.4 H5.8 A1.9 1.9 0 0 1 4.6 21 Z"/>'
+    'case-rangs-emart-ecommerce-seo': '<path d="M7 11 H25 L23.5 27 H8.5 Z M12 11 V8.5 A4 4 0 0 1 20 8.5 V11"/><path d="M12 21.5 L16 17.5 L20 21.5"/>',
+    'case-truck-lagbe-seo-aeo': '<path d="M3 8 H19 V23 H3 Z M19 13 H25 L29 18 V23 H19"/><circle cx="9" cy="24" r="2.8" fill="currentColor"/><circle cx="23.5" cy="24" r="2.8" fill="currentColor"/>',
+    'case-mybl-app-store-optimization': '<path d="M9 3.5 H23 V28.5 H9 Z M14 25 H18"/><path d="M12.5 16 L16 12 L19.5 16 M16 12 V20.5"/>',
+    'case-cement-brand-seo': '<path d="M4 7 H28 V25 H4 Z M4 13 H28 M4 19 H28 M16 7 V13 M10 13 V19 M22 13 V19 M16 19 V25"/>',
+    'case-hospital-seo': '<path d="M12 4 H20 V12 H28 V20 H20 V28 H12 V20 H4 V12 H12 Z"/>',
+    'case-insurance-hack-recovery': '<path d="M16 3.5 L27 7.5 V15 C27 22 22 26.5 16 28.5 C10 26.5 5 22 5 15 V7.5 Z"/><path d="M11 15.5 L15 19.5 L21.5 12"/>',
+    'case-green-delta-insurance-seo': '<path d="M7 4 H20 L25 9 V28 H7 Z M20 4 V9 H25"/><path d="M11 14 H21 M11 18.5 H21 M11 23 H17"/>',
+    'case-jcx-developments-seo': '<path d="M5 28 V11 H15 V28 M15 28 V4 H27 V28 M3 28 H29"/><path d="M19 9 H23 M19 14 H23 M19 19 H23 M8.5 16 H11.5 M8.5 21 H11.5"/>',
+    'case-ritz-restaurant-local-seo': '<path d="M9 4 V12 M6 4 V10 A3 3 0 0 0 12 10 V4 M9 13 V28 M22 28 V4 C18.5 6 17.5 11 18 17 H22"/>',
+    'case-seraphic-associate-b2b-seo': '<circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/><path d="M16 8 V3.5 M16 28.5 V24 M8 16 H3.5 M28.5 16 H24 M10.3 10.3 L7.2 7.2 M24.8 24.8 L21.7 21.7 M10.3 21.7 L7.2 24.8 M24.8 7.2 L21.7 10.3"/>',
+    'case-real-estate-seo-recovery': '<path d="M4 27 V21 H11 V15.5 H18 V10 H25 V4.5 M4 27 H28"/><path d="M21.5 7.5 L25 4 L28.5 7.5"/>',
+    'case-interior-design-seo': '<path d="M9 16 V9 A3 3 0 0 1 12 6 H20 A3 3 0 0 1 23 9 V16 M5 14 V23 H27 V14 A2.2 2.2 0 0 0 23 14 V18 H9 V14 A2.2 2.2 0 0 0 5 14 Z M8 23 V27 M24 23 V27"/>',
+    'case-luxury-real-estate-seo': '<path d="M9 5 H23 L28.5 12 L16 27.5 L3.5 12 Z M3.5 12 H28.5 M12 12 L16 27.5 L20 12 L16 5 Z"/>',
+    'case-lazeez-bazar-online-store': '<path d="M9 4 H23 V9 H9 Z M10 9 C7 11 7 13 7 15 V28 H25 V15 C25 13 25 11 22 9"/><path d="M7 16 H25 M7 23.5 H25"/>',
+    'case-cci-foundation-website': '<path d="M16 27 C6 20 4 15.5 4 11.8 A6 6 0 0 1 16 9.5 A6 6 0 0 1 28 11.8 C28 15.5 26 20 16 27 Z"/>'
   };
   var cur = document.getElementById('cur'), go = document.getElementById('go');
   if(cur && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
@@ -805,7 +815,7 @@ export function startSheet(opts){
       nx.classList.remove('settle-r', 'settle-l'); void nx.offsetWidth; nx.classList.add(dir > 0 ? 'settle-r' : 'settle-l'); setTimeout(function(){ nx.classList.remove('settle-r', 'settle-l'); }, 900);
       nx.style.transition = EASE; nx.style.transform = 'translate3d(0,0,0)';
       window.__swap = true;
-      location.hash = nx.id.replace(/^case-/, '');
+      window.__openCase(nx.id.replace(/^case-/, ''));
       setTimeout(function(){ [cur, nx].forEach(function(x){ x.style.transition = ''; x.style.transform = ''; }); window.__swap = false; }, 540);
     }
     function go(cur, dir){
@@ -1553,7 +1563,7 @@ export function startSheet(opts){
     var A = [
       ['first', 'FIRST LOOK', 'opened a case', 'm-sel'],
       ['inspector', 'INSPECTOR', 'opened 3 cases', 'm-awd'],
-      ['audit', 'FULL AUDIT', 'opened all 6 cases', 'm-brd'],
+      ['audit', 'FULL AUDIT', 'opened all ' + document.querySelectorAll('.case').length + ' cases', 'm-brd'],
       ['roll', 'END OF ROLL', 'read the whole sheet', 'm-ref'],
       ['shift', 'LONG SHIFT', '5 minutes on the sheet', 'm-loc'],
       ['night', 'NIGHT SHIFT', 'came between 22:00 and 06:00', 'm-sel'],
@@ -1597,7 +1607,7 @@ export function startSheet(opts){
       new MutationObserver(function(){
         if(!c.classList.contains('open') || !ref || V.seen.indexOf(ref) >= 0) return;
         V.seen.push(ref); var n = V.seen.length;
-        __ach('first'); if(n >= 3) __ach('inspector'); if(n >= 6) __ach('audit');
+        __ach('first'); if(n >= 3) __ach('inspector'); if(n >= document.querySelectorAll('.case').length) __ach('audit');
       }).observe(c, { attributes: true, attributeFilter: ['class'] });
     });
     document.addEventListener('click', function(e){
@@ -1939,7 +1949,7 @@ export function startSheet(opts){
       var x = cv.getContext('2d'), col = getComputedStyle(card).color, rnd = 7; x.fillStyle = col; x.font = '500 ' + (S * 1.15) + 'px "DM Mono", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
       for(var j = 0; j < R; j++) for(var i = 0; i < C; i++){ var v = 1 - (d[(j * C + i) * 4] / 255); if(v < .14) continue; rnd = (rnd * 16807) % 2147483647; x.globalAlpha = .15 + v * .85; x.fillText(v > .55 ? '0' : '1', i * S + S / 2, j * S + S / 2); }
       art.replaceWith(cv);
-    }; im.src = '/media/faces/sawon.jpg';
+    }; im.src = '/media/faces/sawon-saha.jpg';
   })();
 
   /* ---- the CV card prints out of its slot once, then takes an ISSUED stamp when downloaded ---- */
@@ -2054,7 +2064,7 @@ export function startSheet(opts){
       var x = document.createElement('div'); x.className = 'wd-x';
       r.dataset.cases.split(' ').forEach(function(slug){
         var j = document.querySelector('#work .job[data-case="' + slug + '"]'), nm = j ? j.getAttribute('data-name') : slug, ref = j ? j.getAttribute('data-ref') : '';
-        var a = document.createElement('a'); a.className = 'wd-c mk'; a.href = '#' + slug;
+        var a = document.createElement('a'); a.className = 'wd-c mk'; a.href = '/' + slug + '/'; a.dataset.open = slug;
         a.innerHTML = '<i><img src="' + opts.asset('/media/cases/') + slug + '/01_t.jpg" alt="" loading="lazy" decoding="async"></i><span><b></b><em>REF ' + ref + ' ↗</em></span>';
         a.querySelector('b').textContent = nm; x.appendChild(a);
       });
@@ -2191,19 +2201,25 @@ export function startSheet(opts){
       if(lenis) lenis.start();
       setTimeout(function(){ el.hidden = true; el.querySelectorAll('video').forEach(function(v){ v.pause(); }); }, 750);
       bgV.forEach(function(v){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }); bgV = [];
-      if(location.hash.length > 1 && document.getElementById('case-' + location.hash.slice(1))){
-        try{ history.replaceState(null, '', location.pathname + location.search); }catch(err){}
-      }
+      if(current()){ try{ history.replaceState(null, '', '/'); }catch(err){} }
       if(toHash){ var t = document.querySelector(toHash); if(t){ if(lenis) lenis.scrollTo(t, { offset: -56, duration: 1.4 }); else t.scrollIntoView(); } }
     }
+    /* a case opens over the page and takes its own address, /slug/. Back closes it; a reload shows the case's own page */
+    function current(){ var id = location.pathname.replace(/^\/|\/$/g, ''); return id && document.getElementById('case-' + id) ? id : ''; }
+    window.__openCase = function(id){ history.pushState(null, '', '/' + id + '/'); route(); };
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[data-open]');
+      if(!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); window.__openCase(a.dataset.open);
+    });
     function route(){
-      var id = location.hash.slice(1);
-      if(id && document.getElementById('case-' + id)){ if(open && open.id !== 'case-' + id){ var o = open; open = null;
+      var id = current();
+      if(id){ if(open && open.id !== 'case-' + id){ var o = open; open = null;
         if(window.__swap){ o.querySelectorAll('video').forEach(function(v){ v.pause(); }); setTimeout(function(){ o.classList.remove('open'); o.hidden = true; }, 520); }
         else { o.classList.remove('open'); o.hidden = true; o.querySelectorAll('video').forEach(function(v){ v.pause(); }); } } if(!open) show(id); }
       else if(open) hide();
     }
-    window.addEventListener('hashchange', route);
+    window.addEventListener('popstate', route);
     document.querySelectorAll('.case .case-x, .case .case-x2').forEach(function(b){ b.addEventListener('click', function(){ hide(); }); });
     document.querySelectorAll('.case [data-close]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); hide(a.getAttribute('href')); }); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && open) hide(); });

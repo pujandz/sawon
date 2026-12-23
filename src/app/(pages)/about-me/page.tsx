@@ -30,7 +30,7 @@ export default function AboutPage() {
           <Row k="Coursera">Foundations of Digital Marketing and E-commerce, by Google</Row>
           <Row k="Coursera">Introduction to Search Engine Optimization</Row>
         </section>
-        <section><h2>Case results</h2>{cases.map((c) => <Row k={c.time} key={c.slug}><Link className="ul" href={`/works/${c.slug}/`}>{c.name}</Link>: {c.res}</Row>)}</section>
+        <section><h2>Case results</h2>{cases.map((c) => <Row k={c.time} key={c.slug}><Link className="ul" href={`/${c.slug}/`}>{c.name}</Link>: {c.res}</Row>)}</section>
         <section><h2>Services</h2>{services.list.map((s, i) => <Row k={`[${n2(i + 1)}]`} key={s.t}>{s.t}</Row>)}</section>
         <section><h2>Tools</h2><p className="body">Ahrefs, Semrush, Google Search Console, Screaming Frog, Moz Pro, Google Analytics 4 and Looker Studio.</p></section>
         <section><h2>Contact and profiles</h2>

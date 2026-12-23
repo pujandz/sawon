@@ -11,6 +11,11 @@ const config: NextConfig = {
     remotePatterns: assets ? [new URL(`${assets.replace(/\/$/, '')}/**`)] : [],
   },
   experimental: { globalNotFound: true },
+  // the first six demo cases are gone; their addresses lead to the real ones
+  async redirects() {
+    return ['ecommerce-seo-recovery', 'saas-brand-authority', 'local-service-maps-ranking', 'fintech-content-strategy', 'bangladesh-retail-local-seo', 'fashion-ecommerce-growth']
+      .flatMap((slug) => [`/works/${slug}/`, `/${slug}/`]).map((source) => ({ source, destination: '/portfolio/', permanent: true }));
+  },
   async headers() {
     return [
       { source: '/:path*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },

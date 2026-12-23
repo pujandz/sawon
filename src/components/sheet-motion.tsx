@@ -16,8 +16,6 @@ export function SheetMotion({ stages }: { stages: Stage[] }) {
     started = true;
     const uncover = () => document.documentElement.classList.remove('boot');
     window.__stages = stages;
-    // with scripts on, a case opens over the page; without them the same link goes to the case's own address
-    document.querySelectorAll<HTMLAnchorElement>('a[data-hash]').forEach((a) => { a.href = `#${a.dataset.hash}`; });
     Promise.all([import('@/motion/scroll'), import('@/motion/effects'), import('@/engine/sheet')]).then(([scroll, fx, engine]) => {
       const { lenis } = scroll.startScroll();
       window.__lenis = lenis;

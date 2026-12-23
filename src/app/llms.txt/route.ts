@@ -11,13 +11,13 @@ export function GET() {
 
 - [Home](${site.url}): services, case studies, process, answers about SEO and AEO
 - [About](${site.url}about-me/): work history, certifications, tools, contact details
-- [Portfolio](${site.url}portfolio/): the six case studies with their results
+- [Portfolio](${site.url}portfolio/): all ${cases.length} case studies with their results
 - [Contact](${site.url}contact-us/): WhatsApp, email, phone and a project brief
 - [Blog](${site.url}blog/): case studies and answers to read
 
 ## Case studies
 
-${cases.map((c) => `- [${c.name}](${site.url}works/${c.slug}/): ${c.res}`).join('\n')}
+${cases.map((c) => `- [${c.name}](${site.url}${c.slug}/): ${c.res}`).join('\n')}
 
 ## Contact
 

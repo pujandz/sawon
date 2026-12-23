@@ -40,17 +40,17 @@ export function CaseBody({ c, page = false }: { c: CaseStudy; page?: boolean }) 
       <div className="case-gal">
         <Figure c={c} n={1} wide alt={`${c.name}: ${c.nums.map((n) => `${n[0]} ${n[1].split(' · ')[0].toLowerCase()}`).join(', ')}`} caption="FIG. 01 · RESULT PLATE" />
         <div className="case-row">
-          <Figure c={c} n={2} alt={c.art.chart.alt} caption="FIG. 02 · START AND AFTER" />
+          <Figure c={c} n={2} alt={c.art.chart.alt} caption={`FIG. 02 · ${c.art.chart.caption ?? 'START AND AFTER'}`} />
           <Figure c={c} n={3} alt={`Order of work: ${c.art.steps.join(', ')}`} caption="FIG. 03 · ORDER OF WORK" />
         </div>
       </div>
-      <div className="case-did"><Sub className="ch"><b className="mk">WHAT I DID</b></Sub><ol>{c.did.map((d) => <li key={d}><span>{d}</span></li>)}</ol></div>
+      <div className="case-did"><Sub className="ch"><b className="mk">WHAT WE DID</b></Sub><ol>{c.did.map((d) => <li key={d}><span>{d}</span></li>)}</ol></div>
       <div className="case-nums">{c.nums.map(([a, b]) => <div key={b}><span className="case-n">{a}</span><span className="mk">{b}</span></div>)}</div>
     </>
   );
 }
 
-/** Opens over the home page at #slug. The same case has its own address under /works/. */
+/** Opens over the home page at the case’s own address. Reloaded or shared, that address is the case’s own page. */
 export function CaseSheet({ c, i }: { c: CaseStudy; i: number }) {
   const at = (i + 1) % cases.length, next = cases[at];
   return (
@@ -64,10 +64,10 @@ export function CaseSheet({ c, i }: { c: CaseStudy; i: number }) {
         <div className="case-foot">
           <a className="cta mk" href="#contact" data-close>START A PROJECT <Arrow>→</Arrow></a>{' '}
           <a className="cta mk" href={me.whatsapp} {...external}>WRITE ON WHATSAPP <Arrow>↗</Arrow></a>{' '}
-          <a className="cta mk" href={`/works/${c.slug}/`}>OPEN AS A PAGE <Arrow>↗</Arrow></a>{' '}
+          <a className="cta mk" href={`/${c.slug}/`}>OPEN AS A PAGE <Arrow>↗</Arrow></a>{' '}
           <button className="cta mk case-x2" type="button">BACK TO THE SHEET</button>
         </div>
-        <a className="case-next" href={`/works/${next.slug}/`} data-hash={next.slug} aria-label={`Next case: ${next.name}`}>
+        <a className="case-next" href={`/${next.slug}/`} data-open={next.slug} aria-label={`Next case: ${next.name}`}>
           <span className="mk"><span>NEXT SHEET</span> · 03.{n2(at + 1)} · REF {next.ref}</span>
           <span className="case-next-t">{next.name} <span className="case-next-a" aria-hidden="true">→</span></span>
           <span className="mk" style={{ opacity: 0.55 }}>{next.kicker}</span>

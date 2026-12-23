@@ -15,7 +15,7 @@ export function pageMeta({ title, description, path = '', ogTitle = title, ogDes
     robots: { index: false, follow: false },
     openGraph: { type, siteName: me.name, title: ogTitle, description: ogDescription, url, images: [{ url: `${site.url}og.jpg`, width: 1200, height: 630, alt: 'Sawon Saha, SEO and AEO specialist in Dhaka, Bangladesh' }] },
     twitter: { card: 'summary_large_image' },
-    icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon-32.png', type: 'image/png', sizes: '32x32' }], apple: '/apple-touch-icon.png' },
+    icons: { icon: [{ url: '/icon-32.png', type: 'image/png', sizes: '32x32' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }], apple: '/apple-touch-icon.png' },
   };
 }
 
@@ -28,7 +28,7 @@ const certificates: [string, string][] = [
   ['Introduction to Search Engine Optimization', 'Coursera'],
 ];
 const person = {
-  '@type': 'Person', '@id': PERSON, name: me.name, url: site.url, image: `${site.url}media/faces/sawon.jpg`,
+  '@type': 'Person', '@id': PERSON, name: me.name, url: site.url, image: `${site.url}media/faces/sawon-saha.jpg`,
   jobTitle: 'SEO Team Lead & AEO Specialist', email: `mailto:${me.email}`, telephone: me.phone, description: facts.intro, address,
   worksFor: { '@type': 'Organization', name: 'Algomindz' },
   knowsAbout: ['Search engine optimization', 'Answer engine optimization', 'Technical SEO', 'On-page SEO', 'Link building', 'Local SEO', 'Keyword research', 'Structured data', 'Google AI Overviews'],
@@ -45,11 +45,11 @@ export const homeData = [
     areaServed: ['Bangladesh', 'United States', 'United Kingdom', 'Canada', 'Australia', 'United Arab Emirates'],
     makesOffer: services.list.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.t.split(':')[0], description: s.t } })),
   },
-  { '@type': 'ItemList', name: 'SEO case studies', itemListElement: cases.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${site.url}works/${c.slug}/` })) },
+  { '@type': 'ItemList', name: 'SEO case studies', itemListElement: cases.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${site.url}${c.slug}/` })) },
   { '@type': 'FAQPage', '@id': `${site.url}#faq`, mainEntity: answers.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 export const caseData = (c: CaseStudy) => {
-  const url = `${site.url}works/${c.slug}/`;
+  const url = `${site.url}${c.slug}/`;
   return [
     { '@type': 'Article', '@id': `${url}#article`, headline: c.seo.title, description: c.seo.description, url, mainEntityOfPage: url, image: `${site.url}media/cases/${c.slug}/01.webp`, dateModified: site.updated, inLanguage: 'en', author: { '@type': 'Person', '@id': PERSON, name: me.name, url: site.url }, publisher: { '@id': PERSON }, about: c.seo.about.map((name) => ({ '@type': 'Thing', name })) },
     person,
@@ -58,7 +58,7 @@ export const caseData = (c: CaseStudy) => {
 };
 /** Portfolio, contact and blog. */
 export const pageData = (type: 'CollectionPage' | 'ContactPage', name: string, path: string, title: string) => [
-  { '@type': type, '@id': `${site.url}${path}#page`, url: site.url + path, name: title, inLanguage: 'en', about: { '@id': PERSON }, ...(type === 'CollectionPage' && { hasPart: cases.map((c) => ({ '@id': `${site.url}works/${c.slug}/#article` })) }) },
+  { '@type': type, '@id': `${site.url}${path}#page`, url: site.url + path, name: title, inLanguage: 'en', about: { '@id': PERSON }, ...(type === 'CollectionPage' && { hasPart: cases.map((c) => ({ '@id': `${site.url}${c.slug}/#article` })) }) },
   person,
   crumbs([name, site.url + path]),
 ];

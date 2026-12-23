@@ -19,7 +19,7 @@ export default function PortfolioPage() {
         <div className="pg-h"><h1 className="case-h">{h}</h1><p className="body">{intro}</p></div>
         <div className="pf">
           {cases.map((c, i) => (
-            <Link className="pf-c" href={`/works/${c.slug}/`} key={c.slug} style={{ ...caseInk(c), color: c.ink }}>
+            <Link className="pf-c" href={`/${c.slug}/`} key={c.slug} style={{ ...caseInk(c), color: c.ink }}>
               <Image src={asset(`/media/cases/${c.slug}/01.webp`)} width={1600} height={800} alt="" sizes="(max-width: 780px) 100vw, 640px" preload={i < 2} />
               <h2>{c.name} <Arrow>→</Arrow></h2>
               <p>{c.res}</p>
