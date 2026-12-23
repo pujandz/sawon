@@ -509,7 +509,7 @@ export function startSheet(opts){
         s.zd = document.createElement('div'); s.zd.className = 'zoom-dots'; s.zd.setAttribute('aria-hidden', 'true');
         s.stick.insertBefore(s.zd, s.stick.firstChild.nextSibling);
         s.zt = document.createElement('div'); s.zt.className = 'zoom-tag mk'; s.zt.setAttribute('aria-hidden', 'true');
-        s.zt.innerHTML = '<b>×400 </b><span>THE WHOLE VIOLET SCREEN WAS ONE DOT OF PRINT</span>';
+        s.zt.innerHTML = '<b>×400 </b><span>THE WHOLE RED SCREEN WAS ONE DOT OF PRINT</span>';
         s.zr = document.createElement('div'); s.zr.className = 'zoom-ret mk'; s.zr.setAttribute('aria-hidden', 'true'); s.zr.innerHTML = '<i>ø 0.15 MM · HALFTONE DOT</i>'; s.stick.appendChild(s.zr);
         ;
         s.stick.appendChild(s.zt);
@@ -1135,7 +1135,7 @@ export function startSheet(opts){
       if(isBlack(tk)){ rBk.hidden = true; rBk.classList.remove('ss-cue'); return; }
       if(tk.score < HINT_AT){
         var gap0 = RED_AT - tk.score, c0 = Math.max(1, Math.ceil(gap0 / 5)), ap0 = c0 <= 6;
-        var t0 = 'NEXT LEVEL · VIOLET TICKET FROM ' + RED_AT + ' · ' + gap0 + ' PTS TO GO' + (ap0 ? ' ≈ ' + c0 + ' MORE CENTER HITS' : '');
+        var t0 = 'NEXT LEVEL · RED TICKET FROM ' + RED_AT + ' · ' + gap0 + ' PTS TO GO' + (ap0 ? ' ≈ ' + c0 + ' MORE CENTER HITS' : '');
         rBk.innerHTML = '<i class="rpt-bk-i red"></i><span></span>'; rBk.lastChild.textContent = t0 + ' · '; var pv0 = document.createElement('u'); pv0.textContent = 'PREVIEW IT ↗'; rBk.lastChild.appendChild(pv0); rBk.hidden = false;
         rBk.classList.remove('ss-cue'); void rBk.offsetWidth; rBk.classList.add('ss-cue'); return; }
       var gap = BLACK_AT - tk.score, c = Math.max(1, Math.ceil(gap / 5)), ap = c <= 6, near = gap <= 15;
@@ -1162,8 +1162,8 @@ export function startSheet(opts){
         var kind = tk.score < HINT_AT ? 'red' : 'black', d = sampleRound(kind), f = tkFacts(); f.pos = 0; f.next = ['SAMPLE · NOT YOUR ROUND', kind === 'red' ? ('REACH 50 PTS') : ('REACH 100 PTS')];
         drawTk(rTk, d, f);
         var x = rTk.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.save(); x.translate(270, 618); x.rotate(-.12); x.textAlign = 'center'; x.font = "700 34px 'Martian Mono', ui-monospace, monospace"; if('letterSpacing' in x) x.letterSpacing = '5px';
-        x.strokeStyle = 'rgba(139,127,255,.6)'; x.lineWidth = 2; x.strokeRect(-130, -32, 260, 48); x.fillStyle = 'rgba(139,127,255,.5)'; x.fillText('SAMPLE', 0, 0); x.restore();
-        rBk.innerHTML = '<i class="rpt-bk-i' + (kind === 'red' ? ' red' : '') + '"></i><span></span>'; rBk.lastChild.textContent = kind === 'red' ? ('THIS IS HOW THE VIOLET TICKET PRINTS · ') : ('THIS IS HOW THE BLACK PLATE PRINTS · '); var u2 = document.createElement('u'); u2.textContent = '← MY TICKET'; rBk.lastChild.appendChild(u2);
+        x.strokeStyle = 'rgba(232,53,46,.6)'; x.lineWidth = 2; x.strokeRect(-130, -32, 260, 48); x.fillStyle = 'rgba(232,53,46,.5)'; x.fillText('SAMPLE', 0, 0); x.restore();
+        rBk.innerHTML = '<i class="rpt-bk-i' + (kind === 'red' ? ' red' : '') + '"></i><span></span>'; rBk.lastChild.textContent = kind === 'red' ? ('THIS IS HOW THE RED TICKET PRINTS · ') : ('THIS IS HOW THE BLACK PLATE PRINTS · '); var u2 = document.createElement('u'); u2.textContent = '← MY TICKET'; rBk.lastChild.appendChild(u2);
         rBk.classList.remove('ss-cue'); if(window.__ssX) __ssX('qc:preview');
       } else paintTk();
     }
@@ -1174,7 +1174,7 @@ export function startSheet(opts){
       var go = function(){ var ff = tkFacts(); drawTk(rTk, tk, ff); blackHint(ff); keepBest(); };
       if(document.fonts && document.fonts.load) document.fonts.load('150px "Nanum Pen Script"').then(go, go); else go(); }
     function drawTkPaper(cv, d, f){
-      var W = 540, H = 990, S = 2, INK = '#5746E8', PAP = '#EFEDE7', RULE = 'rgba(87,70,232,.55)', FAINT = 'rgba(87,70,232,.10)';
+      var W = 540, H = 990, S = 2, INK = '#C8271F', PAP = '#EFEDE7', RULE = 'rgba(200,39,31,.55)', FAINT = 'rgba(200,39,31,.10)';
       var M = "'Martian Mono', ui-monospace, monospace", DM = "'DM Mono', ui-monospace, monospace", HAND = "'Nanum Pen Script', 'Martian Mono', cursive";
       var x = cv.getContext('2d'); x.setTransform(S, 0, 0, S, 0, 0);
       function txt(t, X, Y, fn, a, al, ls){ x.save(); x.font = fn; x.fillStyle = INK; x.globalAlpha = a == null ? 1 : a; x.textAlign = al || 'left'; if(ls && 'letterSpacing' in x) x.letterSpacing = ls + 'px'; x.fillText(t, X, Y); x.restore(); }
@@ -1223,8 +1223,8 @@ export function startSheet(opts){
       /* row 5: the hit map in its own frame, annotated like a drawing */
       var my0 = ry + 56, box = 160, K = 7.6 * box / 222, cx = W / 2, cy = my0 + box + 14;
       x.save(); x.beginPath(); x.rect(L + 1, my0 + 1, R - L - 2, box * 2 + 26); x.clip();
-      for(var g = -(R - L) / 2; g <= (R - L) / 2; g += 12){ var gq = Math.round(g / 12) % 5 === 0 ? 'rgba(87,70,232,.15)' : FAINT; line(cx + g, my0, cx + g, my0 + box * 2 + 28, gq, .7); }
-      for(var g2 = -box - 12; g2 <= box + 12; g2 += 12){ var gq2 = Math.round(g2 / 12) % 5 === 0 ? 'rgba(87,70,232,.15)' : FAINT; line(L, cy + g2, R, cy + g2, gq2, .7); }
+      for(var g = -(R - L) / 2; g <= (R - L) / 2; g += 12){ var gq = Math.round(g / 12) % 5 === 0 ? 'rgba(200,39,31,.15)' : FAINT; line(cx + g, my0, cx + g, my0 + box * 2 + 28, gq, .7); }
+      for(var g2 = -box - 12; g2 <= box + 12; g2 += 12){ var gq2 = Math.round(g2 / 12) % 5 === 0 ? 'rgba(200,39,31,.15)' : FAINT; line(L, cy + g2, R, cy + g2, gq2, .7); }
       [[25.5, '1'], [17.5, '3'], [9.5, '5'], [5, '10']].forEach(function(z, j){
         x.beginPath(); x.arc(cx, cy, z[0] * K, 0, Math.PI * 2); x.fillStyle = PAP; if(j === 0) x.fill(); x.strokeStyle = INK; x.lineWidth = j === 3 ? 1.5 : 1; x.stroke();
         txt(z[1], cx + z[0] * K - 4, cy - 5, '400 8.5px ' + DM, .7, 'right');
@@ -1266,7 +1266,7 @@ export function startSheet(opts){
     }
 
     function drawTkBlack(cv, d, f){
-      var W = 540, H = 990, S = 2, BK = '#101010', SV = '#CFCFCF', GR = '#B9B9B9', RD = '#8B7FFF';
+      var W = 540, H = 990, S = 2, BK = '#101010', SV = '#CFCFCF', GR = '#B9B9B9', RD = '#E8352E';
       var M = "'Martian Mono', ui-monospace, monospace", DM = "'DM Mono', ui-monospace, monospace";
       var x = cv.getContext('2d'); x.setTransform(S, 0, 0, S, 0, 0); x.clearRect(0, 0, W, H);
       function txt(t, X, Y, fn, a, al, ls, col){ x.save(); x.font = fn; x.fillStyle = col || SV; x.globalAlpha = a == null ? 1 : a; x.textAlign = al || 'left'; if(ls && 'letterSpacing' in x) x.letterSpacing = ls + 'px'; x.fillText(t, X, Y); x.restore(); }
@@ -1337,7 +1337,7 @@ export function startSheet(opts){
     }
     /* the red plate: the middle level, from 50 points. black ink on solid red card, a pictogram sheet */
     function drawTkRed(cv, d, f){
-      var W = 540, H = 990, S = 2, BG = '#6C5DFA', K1 = '#1A1311', CR = '#F1E3D3';
+      var W = 540, H = 990, S = 2, BG = '#C8271F', K1 = '#1A1311', CR = '#F1E3D3';
       var M = "'Martian Mono', ui-monospace, monospace", DM = "'DM Mono', ui-monospace, monospace";
       var x = cv.getContext('2d'); x.setTransform(S, 0, 0, S, 0, 0); x.clearRect(0, 0, W, H);
       function txt(t, X, Y, fn, al, ls, col, a){ x.save(); x.font = fn; x.fillStyle = col || K1; x.globalAlpha = a == null ? 1 : a; x.textAlign = al || 'left'; if(ls && 'letterSpacing' in x) x.letterSpacing = ls + 'px'; x.fillText(t, X, Y); x.restore(); }
@@ -1682,7 +1682,7 @@ export function startSheet(opts){
   /* a profession heats up under the cursor like the ribbon: the longer it is rubbed or held, the more of it turns red, then it cools in patches */
   function chipHeat(b){
     var cv = null, x = null, hm = document.createElement('canvas'), hx = hm.getContext('2d'), W = 0, H = 0, D = 1, last = null, warm = 0, raf = 0, over = false;
-    var root = getComputedStyle(document.documentElement), INKC = (root.getPropertyValue('--ink') || '').trim() || '#5746E8', PAP = '#F5F3EE';
+    var root = getComputedStyle(document.documentElement), INKC = (root.getPropertyValue('--ink') || '').trim() || '#C8271F', PAP = '#F5F3EE';
     function ensure(){ if(cv && cv.parentNode === b) return; cv = document.createElement('canvas'); cv.className = 'hc'; cv.setAttribute('aria-hidden', 'true'); b.appendChild(cv); x = cv.getContext('2d'); W = 0; }
     function size(){ var r = b.getBoundingClientRect(); D = Math.min(2, window.devicePixelRatio || 1); var w = Math.max(2, Math.round(r.width * D)), h = Math.max(2, Math.round(r.height * D)); if(w === W && h === H) return; W = cv.width = w; H = cv.height = h; hm.width = Math.ceil(w / 3); hm.height = Math.ceil(h / 3); }
     function blob(fx, fy, a){ var w = hm.width, h = hm.height, R = h * .95, X = fx * w, Y = fy * h, g = hx.createRadialGradient(X, Y, 0, X, Y, R);
@@ -1792,10 +1792,10 @@ export function startSheet(opts){
     function fit(){
       var b = box.getBoundingClientRect(); if(!b.width || !b.height) return;
       NH = Math.round(N * b.height / b.width); cv.width = N; cv.height = NH;
-      if(print) paint(); else { ctx.fillStyle = '#6C5DFA'; ctx.fillRect(0, 0, N, NH); }
+      if(print) paint(); else { ctx.fillStyle = '#D52D29'; ctx.fillRect(0, 0, N, NH); }
     }
     var photo = new Image(); photo.onload = function(){
-      var c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), P = [245, 243, 238], I = [108, 93, 250], L = []; c.width = c.height = S; g.drawImage(photo, 0, 0, S, S);
+      var c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), P = [245, 243, 238], I = [213, 45, 41], L = []; c.width = c.height = S; g.drawImage(photo, 0, 0, S, S);
       for(var i = 0; i < 256; i++){ var l = Math.min(1, Math.max(0, (Math.pow(i / 255, .8) - .08) * 1.28)); L[i] = [I[0] + (P[0] - I[0]) * l, I[1] + (P[1] - I[1]) * l, I[2] + (P[2] - I[2]) * l]; }
       try{ var im = g.getImageData(0, 0, S, S), px = im.data; for(var k = 0; k < px.length; k += 4){ var v = L[(px[k] * 77 + px[k + 1] * 151 + px[k + 2] * 28) >> 8]; px[k] = v[0]; px[k + 1] = v[1]; px[k + 2] = v[2]; } g.putImageData(im, 0, 0); }
       catch(err){ cv.style.display = 'none'; return; }

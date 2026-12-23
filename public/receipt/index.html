@@ -17,7 +17,7 @@ html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;w
 <script>
 /* The receipt of a visit, drawn on one canvas so it can be saved as a PNG. It gets the visit from the page around it and sends nothing anywhere. */
 (function(){
-  var W = 760, K = 2, INK = '#5746E8', PAPER = '#F5F3EE', M = "'Martian Mono', monospace", D = "'DM Mono', monospace";
+  var W = 760, K = 2, INK = '#C8271F', PAPER = '#F5F3EE', M = "'Martian Mono', monospace", D = "'DM Mono', monospace";
   var cv = document.getElementById('c'), base = document.createElement('canvas'), heat = document.createElement('canvas'), st = null, ty = 0, H = 0, stampAt = 0, warm = 0, raf = 0;
   heat.width = 620; heat.height = 66; var hx = heat.getContext('2d'), layer = document.createElement('canvas'); layer.width = 620 * K; layer.height = 66 * K;
   var MARK = [].map.call(document.querySelectorAll('#mk > *'), function(n){ return n.tagName === 'circle' ? 'M' + (+n.getAttribute('cx') - +n.getAttribute('r')) + ' ' + n.getAttribute('cy') + ' a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0' : n.getAttribute('d'); });
