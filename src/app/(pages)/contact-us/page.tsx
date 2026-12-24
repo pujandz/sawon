@@ -1,12 +1,11 @@
 import { BriefForm } from '@/components/brief-form';
 import { Arrow, JsonLd } from '@/components/ui';
-import { contact, me, pages } from '@/content';
+import { contact, me, pages, profiles } from '@/content';
 import { pageData, pageMeta } from '@/lib/seo';
 import { external, mailto, tel } from '@/lib/text';
 
 const { h, ...seo } = pages.contact;
 export const metadata = pageMeta({ ...seo, path: 'contact-us/' });
-const profiles = [[me.linkedin, 'LinkedIn'], [me.twitter, 'X'], [me.quora, 'Quora'], [me.medium, 'Medium']];
 
 export default function ContactPage() {
   return (

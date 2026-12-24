@@ -1,33 +1,38 @@
 import { cases, facts, me, site, talk } from '@/content';
+import { machineFiles, mainDocs, mdPath } from '@/lib/markdown';
 
 export const dynamic = 'force-static';
+
+const md = (path: string) => `([Markdown](${site.url}${mdPath(path)}))`;
 
 export function GET() {
   const text = `# ${me.name}
 
 > ${facts.intro}
 
+Every page has a Markdown version. To cite a page, use its normal address.
+
 ## Pages
 
-- [Home](${site.url}): services, case studies, process, answers about SEO and AEO
-- [About](${site.url}about-me/): work history, certifications, tools, contact details
-- [Portfolio](${site.url}portfolio/): all ${cases.length} case studies with their results
-- [Contact](${site.url}contact-us/): WhatsApp, email, phone and a project brief
-- [Blog](${site.url}blog/): case studies and answers to read
+${mainDocs.map((d) => `- [${d.name}](${site.url}${d.path}): ${d.about} ${md(d.path)}`).join('\n')}
+
+## Case studies
+
+${cases.map((c) => `- [${c.name}](${site.url}${c.slug}/): ${c.res} ${md(`${c.slug}/`)}`).join('\n')}
 
 ## Speaking
 
 - [${talk.event}](${talk.url}), ${talk.place}: ${talk.role.toLowerCase()}, "${talk.title}"
-
-## Case studies
-
-${cases.map((c) => `- [${c.name}](${site.url}${c.slug}/): ${c.res}`).join('\n')}
 
 ## Contact
 
 - Email: ${me.email}
 - WhatsApp: ${me.whatsapp}
 - LinkedIn: ${me.linkedin}
+
+## Optional
+
+${machineFiles.slice(1, 2).map(([name, path, what]) => `- [${name}](${site.url}${path}): ${what}`).join('\n')}
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

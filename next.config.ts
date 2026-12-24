@@ -35,7 +35,20 @@ const config: NextConfig = {
   // cases that are gone: six early demos and one real case. Their addresses lead to the list
   async redirects() {
     return ['ecommerce-seo-recovery', 'saas-brand-authority', 'local-service-maps-ranking', 'fintech-content-strategy', 'bangladesh-retail-local-seo', 'fashion-ecommerce-growth', 'insurance-hack-recovery']
-      .flatMap((slug) => [`/works/${slug}/`, `/${slug}/`]).map((source) => ({ source, destination: '/portfolio/', permanent: true }));
+      .flatMap((slug) => [`/works/${slug}/`, `/${slug}/`]).map((source) => ({ source, destination: '/portfolio/', permanent: true }))
+      .concat(['/llm.info', '/llm-info.html', '/llms-info/', '/llm/'].map((source) => ({ source, destination: '/llm-info/', permanent: true })));
+  },
+  // every page as Markdown: at its own .md address, and at the normal address for tools that ask for text/markdown
+  async rewrites() {
+    const has = [{ type: 'header' as const, key: 'accept', value: '(.*)text/markdown(.*)' }];
+    return {
+      beforeFiles: [
+        { source: '/', has, destination: '/md/index/' },
+        { source: '/:page([a-z0-9-]+)/', has, destination: '/md/:page/' },
+      ],
+      afterFiles: [{ source: '/:page([a-z0-9-]+).md', destination: '/md/:page/' }],
+      fallback: [],
+    };
   },
   async headers() {
     return [

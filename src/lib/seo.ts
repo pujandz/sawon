@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { mdPath } from '@/lib/markdown';
 import { answers, cases, facts, me, services, site, talk, type CaseStudy } from '@/content';
 
 const PERSON = `${site.url}#person`;
@@ -11,7 +12,7 @@ export function pageMeta({ title, description, path = '', ogTitle = title, ogDes
     title,
     description,
     authors: [{ name: me.name, url: site.url }],
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { 'text/markdown': site.url + mdPath(path) } },
     verification: { google: site.searchConsole },
     robots: { index: true, follow: true, 'max-image-preview': 'large' },
     openGraph: { type, siteName: me.name, title: ogTitle, description: ogDescription, url, images: [{ url: `${site.url}og.jpg`, width: 1200, height: 630, alt: 'Sawon Saha, SEO / AEO enthusiast in Dhaka, Bangladesh' }] },
@@ -58,8 +59,8 @@ export const caseData = (c: CaseStudy) => {
     crumbs(['Work', `${site.url}#work`], [c.name, url]),
   ];
 };
-/** Portfolio, contact and blog. */
-export const pageData = (type: 'CollectionPage' | 'ContactPage', name: string, path: string, title: string) => [
+/** Portfolio, contact, blog and LLM info. */
+export const pageData = (type: 'CollectionPage' | 'ContactPage' | 'WebPage', name: string, path: string, title: string) => [
   { '@type': type, '@id': `${site.url}${path}#page`, url: site.url + path, name: title, inLanguage: 'en', about: { '@id': PERSON }, ...(type === 'CollectionPage' && { hasPart: cases.map((c) => ({ '@id': `${site.url}${c.slug}/#article` })) }) },
   person,
   crumbs([name, site.url + path]),

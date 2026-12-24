@@ -10,6 +10,7 @@ const pages: Page[] = [
   ['portfolio/', 'weekly', 0.9],
   ['contact-us/', 'yearly', 0.6],
   ['blog/', 'weekly', 0.6],
+  ['llm-info/', 'monthly', 0.5],
   ...cases.map((c): Page => [`${c.slug}/`, 'monthly', c.flagship ? 0.8 : 0.7]),
 ];
 
