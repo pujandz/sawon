@@ -210,3 +210,33 @@ main h1,main h3.lead{display:flow-root}
 /* a pale logo reads better on the case's own colour */
 .job .th-ink{background:var(--case-ink);border-color:rgba(237,235,229,.55)}
 @media(max-width:620px){.job{grid-template-columns:2.7em 84px minmax(0,1fr);column-gap:10px}.job .th{width:84px;height:56px}.job .th-l{padding:6px 7px}}
+
+/* ---------- visitor check: what a website can read, printed as a slip ---------- */
+.vc{position:relative;margin-top:34px;padding:0 22px 22px;border:1.5px solid var(--ink);background:#F5F3EE;color:var(--ink-t);box-shadow:5px 5px 0 rgba(213,45,41,.16)}
+.vc-h{display:flex;justify-content:space-between;align-items:center;margin:0 -22px;padding:9px 22px;background:var(--ink);color:#F5F3EE;font-weight:500}
+.vc-live{display:inline-flex;align-items:center;gap:8px}
+.vc-live i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:vcLive 1.6s steps(2,jump-none) infinite}
+@keyframes vcLive{to{opacity:.25}}
+.vc-top{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;padding:22px 0 20px;border-bottom:1.5px dashed var(--ink)}
+.vc-top > div{display:grid;gap:4px;align-content:start}
+.vc-big{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,27px);line-height:1.2;letter-spacing:-.04em;overflow-wrap:anywhere}
+.vc-time{font-variant-numeric:tabular-nums}
+.vc-stamp{position:absolute;right:-6px;bottom:-24px;z-index:1;display:grid;place-items:center;align-content:center;width:70px;height:70px;border:2px solid var(--ink);border-radius:50%;outline:1px solid var(--ink);outline-offset:-7px;background:#F5F3EE;color:var(--ink-t);font:500 9px/1.3 var(--display);letter-spacing:.14em;rotate:-12deg;animation:vcStamp .35s cubic-bezier(.2,1.5,.4,1) .9s both}
+.vc-stamp b{font-size:18px;font-weight:500;letter-spacing:0}
+@keyframes vcStamp{from{opacity:0;scale:1.9}}
+.vc-g{columns:2;column-gap:34px;min-height:300px;padding:20px 0 18px}
+.vc-g section{break-inside:avoid;padding-bottom:18px}.vc-g section:last-child{padding-bottom:0}
+.vc-g h4{margin:0 0 4px;padding-bottom:5px;border-bottom:1px solid var(--ink);font-weight:500}
+.vc-g dl{margin:0}
+.vc-r{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:14px;line-height:1.45;animation:vcRow .01s linear calc(var(--i) * 55ms + .15s) both}
+@keyframes vcRow{from{opacity:0}}
+.vc-r dt{flex:none}
+.vc-r i{flex:1 1 14px;min-width:14px;border-bottom:1.5px dotted rgba(200,39,31,.45)}
+.vc-r dd{margin:0;min-width:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
+.vc-f{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 34px;padding-top:16px;border-top:1.5px dashed var(--ink)}
+.vc-f p{margin:0;max-width:52ch;font-size:13px;line-height:1.55}
+.vc-f .cta{flex:none;margin:0;background:none;color:var(--ink-t);cursor:pointer}
+.vc-f .cta:hover,.vc-f .cta:focus-visible{background:var(--ink);color:#F5F3EE}
+@media(max-width:1000px){.vc-g{columns:1}}
+@media(max-width:600px){.vc{padding:0 16px 18px}.vc-h{margin:0 -16px;padding:9px 16px}.vc-top{grid-template-columns:1fr}.vc-stamp{right:0;top:16px;bottom:auto}.vc-f{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.vc-live i,.vc-r,.vc-stamp{animation:none}}

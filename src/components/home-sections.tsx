@@ -1,11 +1,12 @@
 import { Fragment, type CSSProperties } from 'react';
-import { about, answers, cases, contact, credentials, hero, marks, me, process as work, recommendations, services, talk } from '@/content';
+import { about, answers, cases, contact, credentials, hero, marks, me, process as work, recommendations, services, talk, visitor } from '@/content';
 import { asset } from '@/lib/asset';
 import { external, mailto, n2, tel } from '@/lib/text';
 import { BriefForm } from './brief-form';
 import { BoltIn, BoltOut, CvStamp, InkFilter, LegendCards, PassStamp, PassStrap, PreRegister, PreStamp, ProcessFlow, ReceiptSlot, SoundButton } from './drawings';
 import { RubPortrait } from './portrait';
 import { SearchStack } from './search-stack';
+import { VisitorSlip } from './visitor-slip';
 import { Arrow, Barcode, Icon, Side, TextBarcode } from './ui';
 
 const Rule = () => <hr className="rule" />;
@@ -342,12 +343,29 @@ export function Answers() {
 }
 
 /* ---------- 09 ---------- */
+export function VisitorCheck() {
+  return (
+    <section className="field" id="visitor">
+      <div className="sheet grid">
+        <Side n="09" label="VISITOR CHECK" />
+        <div className="reg">
+          <h3 className="lead" style={{ marginBottom: 16 }}>{visitor.lead}</h3>
+          <p className="body">{visitor.body}</p>
+          <VisitorSlip note={visitor.note} />
+          <a className="cta mk" href="#contact">{visitor.cta.toUpperCase()} <Arrow>→</Arrow></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 10 ---------- */
 export function Contact() {
   const links = [[me.linkedin, 'LINKEDIN'], [me.twitter, 'X'], [me.quora, 'QUORA'], [me.medium, 'MEDIUM'], [me.whatsapp, 'WHATSAPP']];
   return (
     <section className="field" id="contact">
       <div className="sheet grid">
-        <Side n="09" label="CONTACT" drift={false} />
+        <Side n="10" label="CONTACT" drift={false} />
         <div className="reg">
           <h3 className="lead" style={{ marginBottom: 18 }}>{contact.lead}</h3>
           <p className="body" style={{ marginBottom: 24 }}>{contact.body}</p>
