@@ -42,7 +42,7 @@ export function markSection() {
   links.forEach((a, i) => { const section = document.querySelector(a.hash); if (section) ScrollTrigger.create({ trigger: section, start: 'top 40%', end: 'max', onEnter: () => mark(i), onLeaveBack: () => mark(i - 1) }); });
 }
 
-/** The sheet grows while it prints (receipt, open rows): measure again once the height settles. */
+/** The sheet grows while it prints (visitor check, open rows): measure again once the height settles. */
 export function keepMeasured() {
   let height = document.body.scrollHeight;
   const again = gsap.delayedCall(0.4, () => ScrollTrigger.refresh()).pause();

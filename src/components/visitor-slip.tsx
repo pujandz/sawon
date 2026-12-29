@@ -74,6 +74,9 @@ function sameZone(ip: string, own: string) {
   try { return ip && own ? (offset(ip) === offset(own) ? 'Matches your IP' : 'Differs, maybe a VPN') : ''; } catch { return ''; }
 }
 
+/** Case sheets opened so far. engine/sheet.js keeps the tally. */
+const opened = (cases: number) => `${(window as Window & { __visit?: { seen: string[] } }).__visit?.seen.length ?? 0} of ${cases}`;
+
 async function readSlip(): Promise<Slip> {
   const nav = navigator as Extra, zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
   const [place, power] = await Promise.all([
@@ -96,7 +99,7 @@ async function readSlip(): Promise<Slip> {
 const Line = ({ row: [name, value], i }: { row: Row; i: number }) => <div className="vc-r" style={{ '--i': i } as CSSProperties}><dt>{name}</dt><i aria-hidden="true" /><dd>{value}</dd></div>;
 
 /** The visitor's own details, printed as a slip. They are read when the slip comes into view. */
-export function VisitorSlip({ note }: { note: string }) {
+export function VisitorSlip({ note, cases }: { note: string; cases: number }) {
   const box = useRef<HTMLDivElement>(null), start = useRef(0), away = useRef(0);
   const [slip, setSlip] = useState<Slip | null>(null), [busy, setBusy] = useState(false), [prints, setPrints] = useState(0), [live, setLive] = useState({ time: '', rows: [] as Row[] });
 
@@ -104,6 +107,7 @@ export function VisitorSlip({ note }: { note: string }) {
     setBusy(true);
     const next = await readSlip();
     setSlip(next); setPrints((n) => n + 1); setBusy(false);
+    window.__ach?.('press');
   };
 
   useEffect(() => {
@@ -113,7 +117,7 @@ export function VisitorSlip({ note }: { note: string }) {
     const onHide = () => { if (document.hidden) away.current++; };
     const tick = () => {
       if (!inView || document.hidden) return;
-      setLive({ time: new Date().toLocaleTimeString('en-US'), rows: [['On this page', clock(Math.floor((Date.now() - start.current) / 1000))], ['Scrolled', `${Math.min(100, Math.round((deepest / document.documentElement.scrollHeight) * 100))}% of the page`], ['Left the tab', away.current ? `${away.current} ${away.current === 1 ? 'time' : 'times'}` : 'Never']] });
+      setLive({ time: new Date().toLocaleTimeString('en-US'), rows: [['Cases opened', opened(cases)], ['On this page', clock(Math.floor((Date.now() - start.current) / 1000))], ['Scrolled', `${Math.min(100, Math.round((deepest / document.documentElement.scrollHeight) * 100))}% of the page`], ['Left the tab', away.current ? `${away.current} ${away.current === 1 ? 'time' : 'times'}` : 'Never']] });
     };
     const look = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -126,7 +130,7 @@ export function VisitorSlip({ note }: { note: string }) {
     addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onHide);
     return () => { look.disconnect(); clearInterval(timer); removeEventListener('scroll', onScroll); document.removeEventListener('visibilitychange', onHide); };
-  }, []);
+  }, [cases]);
 
   const count = slip?.groups.reduce((n, g) => n + g.rows.length, 0) ?? 0;
   let i = 0;

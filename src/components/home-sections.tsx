@@ -3,7 +3,7 @@ import { about, answers, cases, contact, credentials, hero, marks, me, process a
 import { asset } from '@/lib/asset';
 import { external, mailto, n2, tel } from '@/lib/text';
 import { BriefForm } from './brief-form';
-import { BoltIn, BoltOut, CvStamp, InkFilter, LegendCards, PassStamp, PassStrap, PreRegister, PreStamp, ProcessFlow, ReceiptSlot, SoundButton } from './drawings';
+import { BoltIn, BoltOut, CvStamp, InkFilter, LegendCards, PassStamp, PassStrap, PreRegister, PreStamp, ProcessFlow, SoundButton } from './drawings';
 import { RubPortrait } from './portrait';
 import { SearchStack } from './search-stack';
 import { VisitorSlip } from './visitor-slip';
@@ -343,29 +343,12 @@ export function Answers() {
 }
 
 /* ---------- 09 ---------- */
-export function VisitorCheck() {
-  return (
-    <section className="field" id="visitor">
-      <div className="sheet grid">
-        <Side n="09" label="VISITOR CHECK" />
-        <div className="reg">
-          <h3 className="lead" style={{ marginBottom: 16 }}>{visitor.lead}</h3>
-          <p className="body">{visitor.body}</p>
-          <VisitorSlip note={visitor.note} />
-          <a className="cta mk" href="#contact">{visitor.cta.toUpperCase()} <Arrow>→</Arrow></a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 10 ---------- */
 export function Contact() {
   const links = [[me.linkedin, 'LINKEDIN'], [me.twitter, 'X'], [me.quora, 'QUORA'], [me.medium, 'MEDIUM'], [me.whatsapp, 'WHATSAPP']];
   return (
     <section className="field" id="contact">
       <div className="sheet grid">
-        <Side n="10" label="CONTACT" drift={false} />
+        <Side n="09" label="CONTACT" drift={false} />
         <div className="reg">
           <h3 className="lead" style={{ marginBottom: 18 }}>{contact.lead}</h3>
           <p className="body" style={{ marginBottom: 24 }}>{contact.body}</p>
@@ -375,7 +358,11 @@ export function Contact() {
           <p className="mk" style={{ marginTop: 14 }}><a className="ul" href={tel}>{me.phone}</a></p>
           <div className="links mk">{links.map(([href, name]) => <Fragment key={name}><a href={href} {...external}><Icon id="m-ref" />{name}</a>{' '}</Fragment>)}<a href="/about-me/"><Icon id="m-ref" />FACTS</a></div>
           <BriefForm direct={Boolean(process.env.API_URL)} email={me.email} />
-          <ReceiptSlot />
+          <div className="vc-w" id="visitor">
+            <div className="vc-i"><h3 className="vc-t">{visitor.lead}</h3><span className="mk">ACHIEVEMENTS <span className="ach-c" id="achCount">00/14</span></span></div>
+            <p className="body">{visitor.body}</p>
+            <VisitorSlip note={visitor.note} cases={cases.length} />
+          </div>
         </div>
       </div>
     </section>
@@ -391,7 +378,7 @@ export function Footer() {
         <div className="fc-w"><b>CASE STUDIES</b>{cases.map((c) => <a href={`/${c.slug}/`} key={c.slug}>{c.name}<i aria-hidden="true">{c.ref}</i></a>)}<a className="fc-all" href="/portfolio/">All {cases.length} cases →</a></div>
         <div><b>ELSEWHERE</b><a href="/about-me/">Facts page</a><a href="/portfolio/">Portfolio</a><a href="/blog/">Blog</a><a href="/contact-us/">Contact page</a><a href="/llm-info/">LLM info</a><a href={me.linkedin} {...external}>LinkedIn ↗</a><a href={me.twitter} {...external}>X ↗</a><a href={me.quora} {...external}>Quora ↗</a><a href={me.medium} {...external}>Medium ↗</a></div>
       </nav>
-      <div className="sheet"><span>SAWON SAHA / SEO &amp; AEO</span><button className="range mk" id="rangeBtn" type="button">LABEL GUN ▸ <span id="rangeRec" /></button><a href="#vl" className="hero-slip">YOUR RECEIPT ↓</a><a href="#top">TOP ↑</a></div>
+      <div className="sheet"><span>SAWON SAHA / SEO &amp; AEO</span><button className="range mk" id="rangeBtn" type="button">LABEL GUN ▸ <span id="rangeRec" /></button><a href="#visitor">VISITOR CHECK ↓</a><a href="#top">TOP ↑</a></div>
     </footer>
   );
 }

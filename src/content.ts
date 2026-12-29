@@ -411,7 +411,6 @@ export const visitor = {
   lead: 'What this page can read about you.',
   body: 'You have not typed anything, yet any website can read these details when you open it. Google reads your website just as quietly. An audit shows you what it finds.',
   note: 'Only you see this slip. It is not saved or sent to me, and the visit count stays in this browser. The place comes from your IP address, so the city can be off. Like most sites, this one also counts visits with Google Analytics.',
-  cta: 'See what Google reads on your site',
 };
 
 export const contact = {

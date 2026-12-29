@@ -1,6 +1,6 @@
 import { CaseSheet } from '@/components/case-study';
 import { Ammo, CursorTool, GoLayer, Hud, PreviewTag, QcTicket, Seal, SymbolDefs, Target } from '@/components/drawings';
-import { About, Answers, Contact, Credentials, Footer, Header, Hero, Legend, Preloader, Process, Recommendations, Rule, Services, stageData, VisitorCheck, Work } from '@/components/home-sections';
+import { About, Answers, Contact, Credentials, Footer, Header, Hero, Legend, Preloader, Process, Recommendations, Rule, Services, stageData, Work } from '@/components/home-sections';
 import { SheetMotion } from '@/components/sheet-motion';
 import { JsonLd } from '@/components/ui';
 import { cases, site } from '@/content';
@@ -26,7 +26,6 @@ export default function Home() {
         <About /><Rule />
         <Process /><Rule />
         <Answers /><Rule />
-        <VisitorCheck /><Rule />
         <Contact />
         <Footer />
       </main>

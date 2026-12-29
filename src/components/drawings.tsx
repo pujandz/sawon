@@ -312,10 +312,10 @@ export function LegendCards() {
             {"Left and right: next case. Down: close"}
           </span>
         </a>
-        <a className="lg-c" data-k="print" href="#vl" data-ev="legend-print">
+        <a className="lg-c" data-k="print" href="#visitor" data-ev="legend-print">
           <span className="lg-n mk">
             <span>
-              {"PRINT"}
+              {"CHECK"}
             </span>
           </span>
           <span className="lg-s" aria-hidden="true">
@@ -332,10 +332,10 @@ export function LegendCards() {
             </span>
           </span>
           <b className="lg-t mk">
-            {"Print your receipt"}
+            {"See your visitor check"}
           </b>
           <span className="lg-d">
-            {"Everything you opened, with your name on it"}
+            {"What this page can read about you"}
           </span>
         </a>
       </div>
@@ -447,77 +447,6 @@ export function CvStamp() {
           {"SS-2026"}
         </text>
       </svg>
-    </>
-  );
-}
-
-export function ReceiptSlot() {
-  return (
-    <>
-      <div className="vl" id="vl">
-        <div className="vl-head mk">
-          <span>
-            {"YOUR RECEIPT"}
-          </span>
-          <span className="vl-hint">
-            <span>
-              {"ACHIEVEMENTS"}
-            </span>
-            {' '}
-            <span className="ach-c" id="achCount">
-              {"00/14"}
-            </span>
-          </span>
-        </div>
-        <div className="vl-mouth" aria-hidden="true" />
-        <div className="vl-slot">
-          <div className="vl-tab mk" id="vlTab" aria-hidden="true" />
-          <div className="vl-paper" id="vlPaper">
-            <div className="vl-pin" id="vlPin">
-              <iframe id="vlFrame" title="Your printed receipt" scrolling="no" tabIndex={-1} aria-hidden="true" />
-            </div>
-          </div>
-          <div className="vl-card mk" id="vlCard" />
-        </div>
-        <div className="vl-act">
-          <div className="vl-done" id="vlDone" hidden>
-            <div className="vl-dh mk">
-              {"THIS IS A GUEST RECEIPT. MAKE IT YOURS"}
-            </div>
-            <label className="vl-name mk">
-              <span>
-                {"YOUR NAME"}
-              </span>
-              <input id="vlName" type="text" maxLength={22} autoComplete="off" spellCheck={false} placeholder="Your name" />
-            </label>
-            <div className="vl-who mk">
-              <span>
-                {"WHO ARE YOU?"}
-              </span>
-              <div className="vl-chips" id="vlWho" />
-              <input id="vlRole" type="text" maxLength={26} autoComplete="off" spellCheck={false} placeholder="Your role" aria-label="Your role" hidden />
-            </div>
-            <div className="vl-opts">
-              <a className="vl-opt vl-opt-m mk" href="#vl">
-                <b>
-                  {"✦ PRINT IT IN MY NAME ↻"}
-                </b>
-                <span>
-                  {"Your name, your role and a pattern made from both"}
-                </span>
-              </a>
-            </div>
-            <div className="vl-row">
-              <button className="copy mk vl-btn go" id="vlSave2" type="button">
-                {"SAVE PNG ↓"}
-              </button>
-            </div>
-          </div>
-          <span className="vl-why mk" id="vlWhy">
-            {"The receipt prints as you scroll. It stays in this browser, nothing is sent."}
-          </span>
-        </div>
-      </div>
     </>
   );
 }

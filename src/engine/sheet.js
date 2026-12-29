@@ -1,4 +1,4 @@
-/* The hand-made effects of the sheet: loader, ink strikes, label gun, receipt, sound, case sheets.
+/* The hand-made effects of the sheet: loader, ink strikes, label gun, sound, case sheets.
    Plain DOM code on purpose: it draws on canvases and writes styles every frame, outside React.
    Smooth scrolling, parallax, reveals and headings live in motion/ (GSAP and Lenis); the form is a React component. */
 import Lenis from 'lenis';
@@ -1573,7 +1573,7 @@ export function startSheet(opts){
       ['copy', 'COPYCAT', 'copied something', 'm-ref'],
       ['contact', 'CONTACT MADE', 'took the email address', 'm-ref'],
       ['face', 'FACE CONTROL', 'warmed the ink on the photo', 'm-loc'],
-      ['press', 'PRINTED', 'printed a receipt', 'm-ref']
+      ['press', 'CHECKED', 'read the visitor check', 'm-ref']
     ];
     var V = window.__visit = { t0: Date.now(), seen: [], clicks: 0, depth: 0, seals: [], got: [], list: A };
     var ac0 = document.getElementById('achCount'); if(ac0) ac0.textContent = '00/' + A.length;
@@ -1624,170 +1624,6 @@ export function startSheet(opts){
     window.addEventListener('scroll', function(){ var now = Date.now(); if(now - dT < 500 || !docH) return; dT = now; var h = docH - innerHeight; if(h > 0){ V.depth = Math.max(V.depth, Math.min(1, scrollY / h)); if(V.depth > .985) __ach('roll'); } }, { passive: true });
     var hr = new Date().getHours(); if(hr >= 22 || hr < 6) setTimeout(function(){ __ach('night'); }, 6000);
     setInterval(function(){ if(Date.now() - V.t0 >= 300000) __ach('shift'); }, 5000);
-  })();
-
-  /* ---- visitor receipt: what this visit did, printed as a till receipt and stamped by QC ---- */
-  (function(){
-    var card = document.getElementById('vlCard');
-    if(!card) return;
-    var V = window.__visit, cases = [].slice.call(document.querySelectorAll('.case')), NAMES = {};
-    cases.forEach(function(c){
-      var bc = c.querySelector('svg[data-bc]'), ref = bc && bc.getAttribute('data-bc');
-      if(ref) NAMES[ref] = (c.getAttribute('aria-label') || ref).replace(/,\s*case$/i, '').replace(/\s+/g, ' ').trim();
-    });
-    var seen = V.seen;
-    /* the old in-place card is retired: the slip now prints in the slot as the page scrolls */
-    function p2(n){ return ('0' + n).slice(-2); }
-    function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    function data(){
-      var d = new Date(), sec = Math.round((Date.now() - V.t0) / 1000), Y = d.getFullYear();
-      var date = p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/';
-      var lot = String(Y).slice(2) + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes());
-      var pass = seen.length > 0, ng = V.got.length, NA = V.list.length;
-      var ach = V.list.filter(function(a){ return V.got.indexOf(a[0]) >= 0; }).map(function(a){ return [true, a[1], 'OK']; });
-      if(NA - ng > 0) ach.push([false, ('') + (NA - ng) + (' MORE HIDDEN ON THE SITE'), 'FIND']);
-      return {
-        lot: lot, code: 'SS-' + lot,
-        prod: date + Y, exp: date + (Y + 100), time: p2(d.getHours()) + ':' + p2(d.getMinutes()),
-        items: seen.map(function(r){ return [r, NAMES[r] || r]; }),
-        stats: [['TIME ON SHEET', p2(Math.floor(sec / 60)) + ':' + p2(sec % 60)], ['SHEET READ', Math.round(V.depth * 100) + '%'], ['CLICKS', String(V.clicks)]],
-        total: ['CASES', p2(seen.length) + '/' + p2(cases.length)],
-        pass: pass,
-        ach: ach, achN: ['ACHIEVEMENTS', ('0' + ng).slice(-2) + '/' + NA],
-        st: ng >= NA ? (['MASTER', 'INSPECTOR']) : ng >= 7 ? (['CERT.', 'INSPECTOR']) : pass ? (['QC', 'PASSED']) : (['QUICK', 'LOOK']),
-        /* the visit's own fingerprint: the slip's pattern is grown from it, so every visit prints a different one */
-        fp: { sec: sec, clicks: V.clicks, cases: seen.length, ach: ng, read: Math.round(V.depth * 100), got: V.got.slice(), time: p2(Math.floor(sec / 60)) + ':' + p2(sec % 60), k: [sec, V.clicks, Math.round(V.depth * 100), seen.join(','), V.got.join(','), V.t0].join('/') },
-        tier: ng >= NA ? 2 : ng >= 7 ? 1 : 0,
-        ring: 'SAWON SAHA · QUALITY CONTROL · DHAKA · ',
-        thx: ['THANK YOU FOR THE VISIT', 'WRITE: SAWON.S907@GMAIL.COM'],
-        sec: ['CASES YOU OPENED', 'YOUR VISIT'],
-        none: 'NO CASES OPENED · OPEN ONE',
-        head: ['VISITOR RECEIPT', 'WHAT YOU DID ON THE SHEET']
-      };
-    }
-    /* the stub hanging out of the printer is the top of the real slip: the visit counts up on it live, the bits stream past */
-    var vlTab = document.getElementById('vlTab'), vBits = '';
-    for(var bi = 0; bi < 48; bi++) vBits += Math.random() < .5 ? '0' : '1';
-    function stub(){
-      if(!vlTab || document.hidden) return;
-      var D = data(), b = vBits.replace(/(.{4})/g, '$1 ');
-      vBits = vBits.slice(1) + (Math.random() < .5 ? '0' : '1');
-      vlTab.innerHTML = '<div class="vt-h"><span>VISITOR RECEIPT</span><span>' + D.code + '</span></div>' +
-        [D.stats[0], D.stats[1], D.total].map(function(r){ return '<div class="vt-r"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('') +
-        '<div class="vt-b">' + b + '</div><div class="vt-more">' + ('↓ keep scrolling, it prints here') + '</div>';
-    }
-    stub(); setInterval(stub, 1000);
-    /* ---- the slip: printed in place as the page scrolls down to it ---- */
-    var vlSlot = document.querySelector('.vl-slot'), paper = document.getElementById('vlPaper'), pin = document.getElementById('vlPin'), frame = document.getElementById('vlFrame'),
-        done = document.getElementById('vlDone'), why = document.getElementById('vlWhy'), nameIn = document.getElementById('vlName'), mouth = document.querySelector('.vl-mouth'),
-        ready = false, Hd = 0, shown = 0, reach = 0, printed = false, started = false, lastT = 0, lastStep = -1, sent = false;
-    try{ nameIn.value = localStorage.getItem('ss-name') || ''; }catch(err){}
-
-    var DXON = false; try{ DXON = localStorage.getItem('ss-dx-on') === '1'; }catch(err){}
-
-    var sty = 0, sw = 760;
-    function send(m){ m.ss = 'slip'; try{ frame.contentWindow.postMessage(m, '*'); }catch(err){} }
-
-  /* a profession heats up under the cursor like the ribbon: the longer it is rubbed or held, the more of it turns red, then it cools in patches */
-  function chipHeat(b){
-    var cv = null, x = null, hm = document.createElement('canvas'), hx = hm.getContext('2d'), W = 0, H = 0, D = 1, last = null, warm = 0, raf = 0, over = false;
-    var root = getComputedStyle(document.documentElement), INKC = (root.getPropertyValue('--ink') || '').trim() || '#C8271F', PAP = '#F5F3EE';
-    function ensure(){ if(cv && cv.parentNode === b) return; cv = document.createElement('canvas'); cv.className = 'hc'; cv.setAttribute('aria-hidden', 'true'); b.appendChild(cv); x = cv.getContext('2d'); W = 0; }
-    function size(){ var r = b.getBoundingClientRect(); D = Math.min(2, window.devicePixelRatio || 1); var w = Math.max(2, Math.round(r.width * D)), h = Math.max(2, Math.round(r.height * D)); if(w === W && h === H) return; W = cv.width = w; H = cv.height = h; hm.width = Math.ceil(w / 3); hm.height = Math.ceil(h / 3); }
-    function blob(fx, fy, a){ var w = hm.width, h = hm.height, R = h * .95, X = fx * w, Y = fy * h, g = hx.createRadialGradient(X, Y, 0, X, Y, R);
-      g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(.6, 'rgba(0,0,0,' + (a * .45) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); hx.fillStyle = g; hx.fillRect(X - R, Y - R, R * 2, R * 2); }
-    function txt(){ for(var n = b.firstChild; n; n = n.nextSibling) if(n.nodeType === 3 && n.nodeValue.trim()) return n; return null; }
-    function paint(){ if(!x) return; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); x.fillStyle = INKC; x.fillRect(0, 0, W, H);
-      var tn = txt(); if(tn){ var cs = getComputedStyle(b), fs = parseFloat(cs.fontSize) * D, ls = (parseFloat(cs.letterSpacing) || 0) * D, s = tn.nodeValue; if(cs.textTransform === 'uppercase') s = s.toUpperCase();
-        var rg = document.createRange(); rg.selectNodeContents(tn); var tr = rg.getBoundingClientRect(), br = b.getBoundingClientRect();
-        x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.fillStyle = PAP; x.textBaseline = 'middle'; var adv = x.measureText('M').width + ls, x0 = (tr.left - br.left) * D, y0 = (tr.top - br.top + tr.height / 2) * D;
-        for(var i = 0; i < s.length; i++) x.fillText(s[i], x0 + i * adv, y0); }
-      x.globalCompositeOperation = 'destination-in'; x.drawImage(hm, 0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
-    function tick(){ raf = 0;
-      if(over && last){ blob(last[0], last[1], .035); warm = 90; }
-      else if(warm > 0){ warm--; if(warm < 70){ hx.globalCompositeOperation = 'destination-out'; hx.fillStyle = 'rgba(0,0,0,.05)'; hx.fillRect(0, 0, hm.width, hm.height);
-        for(var i = 0; i < 3; i++){ var px = Math.random(), py = Math.random(); blob(px, py, .3); } hx.globalCompositeOperation = 'source-over'; } }
-      paint(); if(over || warm > 0) raf = requestAnimationFrame(tick); }
-    function go(){ if(!raf) raf = requestAnimationFrame(tick); }
-    b.addEventListener('pointerenter', function(e){ if(e.pointerType !== 'mouse') return; ensure(); size(); over = true; last = null; go(); });
-    b.addEventListener('pointermove', function(e){ if(e.pointerType !== 'mouse') return; ensure(); size(); var r = b.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-      if(last){ var dx = fx - last[0], dy = fy - last[1], n = Math.min(10, Math.ceil(Math.hypot(dx * r.width, dy * r.height) / 5)); for(var i = 1; i <= n; i++) blob(last[0] + dx * i / n, last[1] + dy * i / n, .09); } else blob(fx, fy, .09);
-      last = [fx, fy]; over = true; go(); });
-    b.addEventListener('pointerleave', function(){ over = false; last = null; warm = Math.max(warm, 90); go(); });
-  }
-    var WHOS = [['owner', 'Business owner'], ['marketing', 'Marketing manager'], ['agency', 'Agency'], ['dev', 'Developer'], ['seo', 'SEO specialist'], ['hr', 'Recruiter'], ['look', 'Just looking'], ['other', 'Other ✎']];
-    var WHO = ''; try{ WHO = localStorage.getItem('ss-who') || ''; if(!WHOS.some(function(w){ return w[0] === WHO; })) WHO = ''; }catch(err){}
-    var whoEl = document.getElementById('vlWho'), roleIn = document.getElementById('vlRole');
-    try{ var rr0 = localStorage.getItem('ss-role-other'); if(rr0) roleIn.value = rr0; }catch(err){}
-    WHOS.forEach(function(w){ var b = document.createElement('button'); b.type = 'button'; b.dataset.k = w[0]; b.textContent = w[1]; b.setAttribute('aria-pressed', w[0] === WHO ? 'true' : 'false');
-      var hxy = function(e){ if(b.getAttribute('aria-pressed') === 'true') return; var r = b.getBoundingClientRect(); b.style.setProperty('--hx', (e.clientX - r.left) + 'px'); b.style.setProperty('--hy', (e.clientY - r.top) + 'px'); };
-      chipHeat(b);
-      b.addEventListener('click', function(){ WHO = WHO === w[0] ? '' : w[0]; if(WHO && window.__ssT){ __ssT('slip:who:' + WHO); if(__ssOnce('slip:who')) __ssT('slip:who'); } try{ localStorage.setItem('ss-who', WHO); }catch(err){} whoEl.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.k === WHO ? 'true' : 'false'); }); roleIn.hidden = WHO !== 'other'; if(WHO === 'other') roleIn.focus();
-
-        if(printed && DXON && WHO && WHO !== 'other' && nameIn.value.trim()) window.__dxStart(nameIn.value.trim()); }); whoEl.appendChild(b); });
-    roleIn.hidden = WHO !== 'other';
-    roleIn.addEventListener('input', function(){ try{ localStorage.setItem('ss-role-other', roleIn.value.trim()); }catch(err){} });
-    function guest(){ var w = WHOS.filter(function(x){ return x[0] === WHO; })[0], r = WHO === 'other' ? roleIn.value.trim() : w ? w[1] : ''; return { name: nameIn.value.trim() || 'Guest', role: DXON && r ? r : 'Sheet visitor' }; }
-    var fpLock = null;
-    function full(){ var D = data(), g = guest(); if(started){ if(!fpLock) fpLock = D.fp; D.fp = fpLock; } send({ visit: D, name: g.name, role: g.role, stamped: printed, face: DXON }); sent = true; }
-    window.addEventListener('message', function(e){
-      if(e.source !== frame.contentWindow) return; var m = e.data || {};
-      if(m.ss === 'ready'){ ready = true; full(); }
-
-      if(m.ss === 'size'){ sty = m.ty || 0; sw = m.w || 760; var w = paper.clientWidth || 360; Hd = Math.round(w * m.h / m.w); frame.style.height = Hd + 'px'; vlSlot.style.minHeight = (Hd + 4) + 'px'; if(started) reach = Hd; if(printed) shown = Hd; }
-    });
-
-    setTimeout(function(){ if(!frame.getAttribute('src')) frame.src = '/receipt/index.html'; }, 4000);
-    new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting && !frame.getAttribute('src')){ frame.src = '/receipt/index.html'; } }); }, { rootMargin: '150% 0px' }).observe(document.getElementById('vl'));
-    function finish(){
-      printed = true; send({ stamped: true }); if(window.__sfx) __sfx('stamp', 1); if(window.__ach) __ach('press');
-
-      done.hidden = false; why.hidden = true;
-      var dh = done.querySelector('.vl-dh'); if(dh && DXON) dh.textContent = 'YOUR PERSONAL RECEIPT';
-    }
-    (function loop(t){
-      requestAnimationFrame(loop);
-      var dt = Math.min(64, t - (lastT || t)); lastT = t;
-      if(!ready || !Hd) return;
-      if(!sent) full();
-      var r = mouth.getBoundingClientRect(); if(r.top > innerHeight * 1.2 || r.bottom < -Hd) return;
-      /* the printer starts as soon as it comes into view and runs the whole slip out by itself, like a real one */
-      if(!started && r.top < innerHeight * .88){ started = true; reach = Hd; full(); }
-      if(!started) return;
-
-      shown = Math.min(reach, shown + dt * .55); var stp = Math.floor(shown / 12), y = stp * 12;
-      if(y > 36) vlSlot.classList.add('printing');
-      if(shown >= Hd - .5) y = Hd;
-      paper.style.height = y + 'px'; pin.style.transform = 'translateY(' + (y - Hd) + 'px)';
-      if(stp !== lastStep){ lastStep = stp; if(stp % 2 === 0 && window.__sfx && y > 0 && y < Hd) __sfx('tick', stp % 4); }
-      if(!printed && y >= Hd) finish();
-    })(0);
-    window.__dxStart = function(nm){
-      DXON = true; nameIn.value = nm; try{ localStorage.setItem('ss-name', nm); localStorage.setItem('ss-dx-on', '1'); }catch(err){}
-      if(printed){ printed = false; started = false; reach = 0; shown = 0; lastStep = -1; done.hidden = true; why.hidden = false; vlSlot.classList.remove('printing'); }
-      if(!frame.getAttribute('src')) frame.src = '/receipt/index.html';
-      if(ready) full();
-      try{ window.dispatchEvent(new CustomEvent('ss-dx', { detail: nm })); }catch(err){}
-    };
-    window.__dxState = function(){ return { printed: printed, top: mouth.getBoundingClientRect().top + scrollY }; };
-    var nmT = 0; nameIn.addEventListener('input', function(){ if(nameIn.value.trim() && window.__ssOnce && __ssOnce('slip:name')) __ssT('slip:name'); clearTimeout(nmT); nmT = setTimeout(function(){ try{ localStorage.setItem('ss-name', nameIn.value.trim()); }catch(err){} send(guest()); }, 220); });
-    document.getElementById('vlSave2').addEventListener('click', function(){ send({ save: true }); if(window.__ssT) __ssT('slip:save'); });
-
-    var inStrip = false;
-    function stripAt(x, y){ if(!sty || !printed) return null; var r = frame.getBoundingClientRect(), k = r.width / sw, L = r.left + 70 * k, T = r.top + sty * k, W2 = 620 * k, H2 = 66 * k;
-      if(x < L || x > L + W2 || y < T || y > T + H2) return null; return [(x - L) / W2, (y - T) / H2]; }
-    function rubAt(x, y){ var f = stripAt(x, y); if(f){ inStrip = true; send({ rub: f }); return true; } if(inStrip){ inStrip = false; send({ lift: 1 }); } return false; }
-    paper.addEventListener('mousemove', function(e){ rubAt(e.clientX, e.clientY); });
-    paper.addEventListener('mouseleave', function(){ if(inStrip){ inStrip = false; send({ lift: 1 }); } });
-    paper.addEventListener('touchmove', function(e){ var t = e.touches[0]; if(rubAt(t.clientX, t.clientY)) e.preventDefault(); }, { passive: false });
-    paper.addEventListener('touchend', function(){ if(inStrip){ inStrip = false; send({ lift: 1 }); } });
-    /* a sent brief reprints the slip as the order's receipt, right here */
-    document.querySelectorAll('.vl-opt').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var v = (document.getElementById('vlName').value || '').trim(); try{ localStorage.setItem('ss-name', v); }catch(err){}
-
-      e.stopPropagation(); if(!v){ nameIn.focus(); nameIn.classList.remove('need'); void nameIn.offsetWidth; nameIn.classList.add('need'); return; }
-        if(!WHO || (WHO === 'other' && !roleIn.value.trim())){ whoEl.classList.remove('need'); void whoEl.offsetWidth; whoEl.classList.add('need'); if(WHO === 'other') roleIn.focus(); return; }
-        window.__dxStart(v); a.blur(); }, true); });
-
   })();
 
   /* ---- staff pass: face control on the portrait, a swing on the lanyard. The heat-sensitive ink is in components/portrait.tsx ---- */
@@ -1977,7 +1813,7 @@ export function startSheet(opts){
 
     document.querySelectorAll('#work .job').forEach(function(j, i){ j.addEventListener('pointerenter', function(e){ if(e.pointerType !== 'touch') S.tick(i); }); });
 
-    var LIVE = '.line.wd, a, button, [role="tab"], [role="button"], .flow .br, .aw-l, .key, .stamp span, .vl-slot, .op-v, .case-fig, .hero-pass, summary, label, input, select';
+    var LIVE = '.line.wd, a, button, [role="tab"], [role="button"], .flow .br, .aw-l, .key, .stamp span, .op-v, .case-fig, .hero-pass, summary, label, input, select';
     document.addEventListener('pointerdown', function(e){
       var t = e.target && e.target.closest ? e.target.closest(LIVE) : null;
       if(!t || t.id === 'sndBtn') return;
@@ -2191,25 +2027,5 @@ export function startSheet(opts){
       if(window.__sfx) __sfx('gun'); if(navigator.vibrate) navigator.vibrate(12);
     }, { passive: true });
   })();
-
-/* the sheet shows the next step: a thin red outline on whatever to do now, name first, then the profession. it goes away as soon as it is done */
-(function(){
-  var vl = document.getElementById('vl'), nm = document.getElementById('vlName'), who = document.getElementById('vlWho'), done = document.getElementById('vlDone');
-  if(!vl || !nm || !who) return;
-  var seen = false;
-  function cue(el, on){ if(el) el.classList.toggle('ss-cue', !!on); }
-  function step(){
-    if(!seen || !done || done.hidden){ cue(nm.closest('label'), false); cue(who, false); return; }
-    var hasName = !!nm.value.trim(), hasWho = !!who.querySelector('[aria-pressed="true"]');
-    cue(nm.closest('label'), !hasName); cue(who, hasName && !hasWho);
-    cue(done.querySelector('.vl-opt-m'), hasName && hasWho && !done.dataset.mine);
-  }
-  var pm = document.querySelector('.vl-opt-m'); if(pm) pm.addEventListener('click', function(){ if(nm.value.trim() && who.querySelector('[aria-pressed="true"]')) done.dataset.mine = 1; setTimeout(step, 60); });
-  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ seen = true; setTimeout(step, 900); } }); }, { threshold: .35 }).observe(vl);
-  nm.addEventListener('input', step); who.addEventListener('click', function(){ setTimeout(step, 60); });
-  if(done) new MutationObserver(step).observe(done, { attributes: true, attributeFilter: ['hidden'] });
-  /* the hero button lands on the slip with the name field ready */
-  document.querySelectorAll('a.hero-slip').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ seen = true; step(); if(done && !done.hidden && !nm.value) try{ nm.focus({ preventScroll: true }); }catch(e){} }, 1200); }); });
-})();
 
 }
