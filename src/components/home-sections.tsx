@@ -182,7 +182,7 @@ function Talk() {
       <span className="pass-slot" aria-hidden="true" />
       <div className="pass-top mk"><span>SPEAKER PASS</span><span>2025</span></div>
       <div className="talk-v">
-        <RubPortrait lazy photo="/media/sawon-cutout.webp" drawing="/media/sawon-drawing-900.png" drawingSet="/media/sawon-drawing-480.png 480w, /media/sawon-drawing-900.png 900w" sizes="(max-width: 600px) 88vw, 300px" alt={`${me.name}, ${talk.role.toLowerCase()} at ${talk.event}`} width={1080} height={1080} />
+        <RubPortrait lazy photo="/media/sawon-stage.webp" drawing="/media/sawon-stage-drawing-900.png" drawingSet="/media/sawon-stage-drawing-480.png 480w, /media/sawon-stage-drawing-900.png 900w" sizes="(max-width: 600px) 88vw, 300px" alt={`${me.name} speaking on stage at ${talk.event}`} width={900} height={900} />
       </div>
       <div className="talk-b">
         <p className="talk-r mk">{talk.role}</p>
