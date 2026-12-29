@@ -18,7 +18,7 @@ export default function ContactPage() {
           <p className="body">{contact.body}</p>
           <div className="case-foot"><a className="cta mk" href={me.whatsapp} {...external}>WRITE ON WHATSAPP <Arrow>↗</Arrow></a>{' '}<a className="cta mk" href={mailto('SEO project')}>EMAIL ME <Arrow>✉</Arrow></a></div>
         </div>
-        <section><h2>Project brief</h2><BriefForm direct={Boolean(process.env.API_URL)} email={me.email} page /></section>
+        <section><h2>Project brief</h2><BriefForm direct={Boolean(process.env.API_URL)} email={me.email} whatsapp={me.whatsapp} page /></section>
         <section><h2>What you can ask for</h2>{contact.take.map((t, i) => <div className="line" key={t}><span className="n mk">[{'ABC'[i]}]</span><span>{t}</span></div>)}</section>
         <section><h2>Contact details</h2>
           <div className="line"><span className="n mk">Email</span><span><a className="ul" href={mailto('SEO project')}>{me.email}</a></span></div>

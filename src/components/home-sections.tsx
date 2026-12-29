@@ -357,7 +357,7 @@ export function Contact() {
           <a className="mail" href={mailto('SEO project')}>{me.email}</a>{' '}<button className="copy mk" id="copyMail" type="button">COPY EMAIL</button>
           <p className="mk" style={{ marginTop: 14 }}><a className="ul" href={tel}>{me.phone}</a></p>
           <div className="links mk">{links.map(([href, name]) => <Fragment key={name}><a href={href} {...external}><Icon id="m-ref" />{name}</a>{' '}</Fragment>)}<a href="/about-me/"><Icon id="m-ref" />FACTS</a></div>
-          <BriefForm direct={Boolean(process.env.API_URL)} email={me.email} />
+          <BriefForm direct={Boolean(process.env.API_URL)} email={me.email} whatsapp={me.whatsapp} />
           <div className="vc-w" id="visitor">
             <div className="vc-i"><h3 className="vc-t">{visitor.lead}</h3><span className="mk">ACHIEVEMENTS <span className="ach-c" id="achCount">00/14</span></span></div>
             <p className="body">{visitor.body}</p>

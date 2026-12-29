@@ -1,6 +1,6 @@
 import { gsap, reduced, ScrollTrigger, SplitText } from './gsap';
 
-const ROWS = '.reg > p, .reg .line, .aw-l, .xl, .lgs .lg, .stamp span, .links a, .stg button, .take .line, .mail, .op, .flow, .cta, .rec, .qa, .tbl tr, .fx .line, .case-cols > div, .case-nums > div';
+const ROWS = '.reg > p, .reg .line, .aw-l, .xl, .lgs .lg, .stamp span, .links a, .stg button, .take .line, .mail, .op, .flow, .cta:not(.of .cta), .rec, .qa, .tbl tr, .fx .line, .case-cols > div, .case-nums > div';
 
 /** Rows and blocks ease up as they reach the screen, in groups. Only opacity and transform change, so the text stays readable to assistive tools and reachable by keyboard. */
 export function reveal(root: ParentNode) {

@@ -243,3 +243,12 @@ main h1,main h3.lead{display:flow-root}
 @media(max-width:1000px){.vc-g{columns:1}}
 @media(max-width:600px){.vc{padding:0 16px 18px}.vc-h{margin:0 -16px;padding:9px 16px}.vc-top{grid-template-columns:1fr}.vc-stamp{right:0;top:16px;bottom:auto}.vc-f{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.vc-live i,.vc-r,.vc-stamp{animation:none}}
+
+/* ---------- project brief: ways to send it ---------- */
+.of-s .cta{margin-top:0;background:none;color:var(--ink-t)}
+.of-s .cta:hover,.of-s .cta:focus-visible,.of-s .of-go{background:var(--ink);color:#F5F3EE}
+.of-s .of-go:hover,.of-s .of-go:focus-visible{background:var(--ink-t)}
+.of-m{flex-basis:100%;opacity:1}
+.of-m:empty{display:none}
+.of-r{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+@media(max-width:600px){.of-s .cta{flex:1 1 auto;justify-content:center;padding-block:12px}}
