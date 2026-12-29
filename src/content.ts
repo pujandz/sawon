@@ -24,7 +24,7 @@ export const me = {
   whatsapp: 'https://wa.me/8801674484996',
   linkedin: 'https://linkedin.com/in/sawonsaha',
   recommendations: 'https://www.linkedin.com/in/sawonsaha/details/recommendations/',
-  twitter: 'https://twitter.com/sawonsaha9',
+  twitter: 'https://x.com/sawonsah',
   quora: 'https://quora.com/profile/Sawon-Saha-1',
   medium: 'https://medium.com/@sawon.s907',
 };
