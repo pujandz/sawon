@@ -332,7 +332,7 @@ export function Answers() {
             <table className="tbl">
               <caption className="mk">SEO AND AEO SIDE BY SIDE</caption>
               <thead><tr>{head.map((h, i) => (i ? <th scope="col" key={h}>{h}</th> : <td key="corner" />))}</tr></thead>
-              <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((cell, i) => (i ? <td data-h={head[i]} key={head[i]}>{cell}</td> : <th scope="row" key="name">{cell}</th>))}</tr>)}</tbody>
+              <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((cell, i) => (i ? <td key={head[i]}>{cell}</td> : <th scope="row" key="name">{cell}</th>))}</tr>)}</tbody>
             </table>
           </div>
           <div className="qas">{answers.faq.map((f) => <div className="qa" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>

@@ -32,12 +32,18 @@ h3.lead,h2.lead{font-weight:inherit;margin-top:0}
 .qa p{margin:0;font-size:14.5px;line-height:1.65;max-width:58ch}
 @media(max-width:780px){
   .qa{grid-template-columns:1fr}
-  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .tbl,.tbl caption,.tbl tbody,.tbl tr,.tbl tbody th,.tbl td{display:block;width:auto}
-  .tbl tr{border-top:1px solid var(--rule);padding:12px 0}
-  .tbl tbody th{border:0;padding:0 0 6px;font-family:var(--display)}
-  .tbl td{border:0;padding:3px 0 3px 52px;position:relative}
-  .tbl td::before{content:attr(data-h);position:absolute;left:0;font-size:11px;letter-spacing:.08em;line-height:1.9}
+}
+/* a phone: SEO and AEO stay in two columns, and the name of each row moves above them */
+@media(max-width:600px){
+  .tbl,.tbl caption,.tbl thead,.tbl tbody{display:block}
+  .tbl tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+  .tbl thead tr{border-top:0;border-bottom:1.5px solid var(--ink)}
+  .tbl thead td{display:none}
+  .tbl thead th{border:0;padding:6px 12px 8px 0}
+  .tbl tbody tr:first-child{border-top:0}
+  .tbl tbody th{grid-column:1/-1;width:auto;border:0;padding:12px 0 5px;font-size:11.5px;letter-spacing:.04em;opacity:.8}
+  .tbl td{border:0;padding:0 12px 14px 0;overflow-wrap:anywhere}
+  .tbl tr>:last-child:not(:first-child){padding-left:12px;padding-right:0;border-left:1px solid var(--rule)}
 }
 
 /* plain pages: facts and single cases */
