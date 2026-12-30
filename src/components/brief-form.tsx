@@ -3,6 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { KINDS, LIMITS, type Brief } from '@/lib/brief-fields';
+import { copyText, gmail } from '@/lib/email';
 import { external } from '@/lib/text';
 
 /** Links longer than this fail in some email apps and browsers, so a long brief is cut in the link and copied in full. */
@@ -18,10 +19,9 @@ function encoded(text: string, longest: number) {
 const subject = (b: Brief) => encodeURIComponent(`${b.kind} · ${b.name}`);
 const ways = (b: Brief, email: string, whatsapp: string) => ({
   whatsapp: `${whatsapp}?text=${encoded(`Hi Sawon, this is my project brief.\n\n${brief(b)}`, LONGEST.web)}`,
-  gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject(b)}&body=${encoded(brief(b), LONGEST.web)}`,
+  gmail: gmail(email, subject(b), encoded(brief(b), LONGEST.web)),
   mail: `mailto:${email}?subject=${subject(b)}&body=${encoded(brief(b), LONGEST.mail)}`,
 });
-const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => true, () => false) ?? Promise.resolve(false);
 
 type Props = { direct: boolean; email: string; whatsapp: string; page?: boolean };
 /** `direct` is on when the site is connected to the API and can send the brief by itself. Without it, or if the API does not answer, the visitor sends it by WhatsApp or email.
@@ -35,7 +35,7 @@ export function BriefForm({ direct, email, whatsapp, page = false }: Props) {
   const prepare = (b: Brief) => {
     window.__ach?.('contact');
     setReady(b);
-    if (encodeURIComponent(brief(b)).length > LONGEST.mail) void copy(brief(b));
+    if (encodeURIComponent(brief(b)).length > LONGEST.mail) void copyText(brief(b));
   };
   const byWhatsapp = (b: Brief) => {
     const tab = window.open(ways(b, email, whatsapp).whatsapp, '_blank');
@@ -46,11 +46,12 @@ export function BriefForm({ direct, email, whatsapp, page = false }: Props) {
   const byEmail = (b: Brief) => {
     const a = document.createElement('a');
     a.href = ways(b, email, whatsapp).mail;
+    a.dataset.own = ''; // the form shows its own other ways to send
     document.body.appendChild(a); a.click(); a.remove();
     prepare(b);
     setNote('IF YOUR EMAIL APP OPENED, PRESS SEND THERE. IF NOTHING OPENED, CHOOSE ONE OF THESE:');
   };
-  const copyBrief = async (b: Brief) => setNote(await copy(brief(b)) ? `COPIED. PASTE IT IN A MESSAGE TO ${email.toUpperCase()}` : `COPYING IS BLOCKED HERE. WRITE TO ${email.toUpperCase()}`);
+  const copyBrief = async (b: Brief) => setNote(await copyText(brief(b)) ? `COPIED. PASTE IT IN A MESSAGE TO ${email.toUpperCase()}` : `COPYING IS BLOCKED HERE. WRITE TO ${email.toUpperCase()}`);
   const send = async (b: Brief) => {
     setNote('');
     try {
