@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from 'react';
 import { about, answers, cases, contact, credentials, hero, marks, me, process as work, recommendations, services, talk, visitor } from '@/content';
 import { asset } from '@/lib/asset';
-import { external, mailto, n2, tel } from '@/lib/text';
+import { dots, external, mailto, n2, tel } from '@/lib/text';
 import { BriefForm } from './brief-form';
 import { BoltIn, BoltOut, CvStamp, InkFilter, LegendCards, PassStamp, PassStrap, PreRegister, PreStamp, ProcessFlow, SoundButton } from './drawings';
 import { RubPortrait } from './portrait';
@@ -93,7 +93,7 @@ export function Hero() {
               ? <div className="xg" key={x.group}>{x.group}</div>
               : <div className="xl" key={x.t}><span className="n">{x.n}</span>{' '}<span><strong>{x.href ? <a className="co" href={x.href}>{x.t}</a> : x.t}</strong>{' '}<em>{x.d}</em></span></div>)}
           </div>
-          <div className="exp-f"><span>SHEET 01 / 09</span><span style={{ opacity: 0.45 }}>↓ SCROLL</span></div>
+          <div className="exp-f"><span>SHEET 01 / 09</span><span style={{ opacity: 0.75 }}>↓ SCROLL</span></div>
         </div>
       </div>
     </section>
@@ -160,7 +160,7 @@ export function Work() {
                   // eslint-disable-next-line @next/next/no-img-element
                   : <img className="th" src={asset(`/media/th/${c.slug}.webp`)} alt="" width={240} height={160} loading="lazy" decoding="async" />}{' '}
                 <span className="t">{c.name}{c.flagship && <Icon id="m-sel" label="flagship" />}<em className="res">{c.res}</em></span>{' '}
-                <span className="c"><Icon id={c.mark} />{c.cat}</span>
+                <span className="c"><Icon id={c.mark} />{dots(c.cat)}</span>
               </a>
             ))}
             <div className="mk hint-h" style={{ marginTop: 22, opacity: 0.6 }}>HOVER A PROJECT TO PREVIEW · CLICK TO OPEN ITS SHEET</div>
@@ -309,7 +309,7 @@ export function Process() {
               <div><b className="mk">SEEN IN</b><p id="stSeen" dangerouslySetInnerHTML={{ __html: stageData[0].s }} /></div>
             </div>
           </div>
-          <div className="mk" style={{ marginTop: 26 }}><div><b>TIME </b>{work.timing}</div><div><b>TOOLS </b>{work.tools}</div></div>
+          <div className="mk st-m"><div><b>TIME </b><span>{dots(work.timing)}</span></div><div><b>TOOLS </b><span>{dots(work.tools)}</span></div></div>
           <a className="cta mk" href="#contact">START WITH AN AUDIT <Arrow>→</Arrow></a>
         </div>
       </div>

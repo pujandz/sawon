@@ -115,11 +115,6 @@ main h1,main h3.lead{display:flow-root}
   .case-cols p{max-width:none}
   .pass-hint{text-wrap:balance}
 
-  /* a finger needs about 44px: the marks keep their size, the area around them reacts */
-  .bar .brand,.bar nav > a,.bar .menu-t,.bar .snd{position:relative}
-  .bar .brand::before,.bar nav > a::before,.bar .menu-t::before,.bar .snd::before{content:"";position:absolute;inset:-14px -4px}
-  .bar .brand::before{inset:-14px -16px}
-  .bar .snd::before{inset:-14px -14px -14px -2px}
   .links a{padding:9px 11px}
   .fx .ul{display:inline-block;padding:4px 0}
 
@@ -127,13 +122,17 @@ main h1,main h3.lead{display:flow-root}
   .crumb a::before,.foot .sheet a::before{content:"";position:absolute;inset:-12px -5px}
   .copy{padding-block:8px}
   .of-d summary{padding-block:10px}
-  .fx .ul{padding:7px 0}
+  .fx .ul{padding:7px 0;min-width:30px}
+  .cvd-s{margin-top:0;padding:14px 0 6px;font-size:11px}
+  .mail{padding-block:9px}
+  .co{position:relative}
+  .co::before{content:"";position:absolute;inset:-12px -8px}
 
   /* the main button takes a full row, the other two share the next */
   .hero-cta{display:grid;grid-template-columns:1fr 1fr}
   .hero-cta a{padding:10px;text-align:center}
   .hero-cta a:first-child{grid-column:1 / -1}
-  .qc-c .cta,.case-foot .cta{margin-top:10px}
+  .qc-c .cta,.case-foot .cta{margin-top:0}
   .pg .bar nav{gap:12px!important}
 
   /* tighter letters keep short captions on one line */
@@ -150,7 +149,43 @@ main h1,main h3.lead{display:flow-root}
   .case-nums .mk{font-size:10px!important}
   .pn-r2,.pass .pass-f b,.pass-hint .ph-a,.xg,.exp .xg,.exp .xl em,.exp-f > span,.sh,.stp-g b,.foot .fcols b,.ach-c,.job .c,.aw-l em{opacity:.9}
   .stp-g b{opacity:.85}
+  .ach-t em,.ach-t i,.sw-hint .sw-dn,.wd-h{font-size:10px}
+  /* "12 MONTHS" stays together when the line under a case breaks */
+  .job .c{text-wrap:balance}
+  /* the tag over the ink uses the width of the screen, not half of it */
+  .zoom-tag{width:calc(100vw - 32px)}
+  /* beside the dot this label ran off the screen */
+  .zoom-ret i{left:50%;top:auto;bottom:calc(100% + 30px);transform:translateX(-50%)}
+  .pass-hint{opacity:.9}
+  .line.wd.wdo .wd-h{opacity:.85}
 }
+/* a finger needs about 44px: the marks keep their size, the area around them reacts */
+@media(max-width:780px),(pointer:coarse){
+  .bar .brand,.bar nav > a,.bar .menu-t,.bar .snd{position:relative}
+  .bar .brand::before,.bar nav > a::before,.bar .menu-t::before,.bar .snd::before{content:"";position:absolute;inset:-14px -4px}
+  .bar .brand::before{inset:-14px -16px}
+  .bar .snd::before{inset:-14px -14px -14px -2px}
+}
+/* a touch screen keeps :hover on the last thing that was tapped, so there the hover looks are switched off */
+@media(hover:none){
+  .cta:hover:not(.of-go,.eh-go,.qc-c a:first-child){background:none;color:inherit}
+  .stg button:hover:not([aria-selected="true"]),.hero-cta a:hover:not(:first-child),.links a:hover,.copy:hover{background:none;color:var(--ink-t)}
+  .hero-cta a:first-child:hover{background:var(--ink);color:var(--paper)}
+  .job:hover{padding-left:0}
+  .job:hover .t{opacity:1;text-shadow:none}
+  .job:hover .th,.job:hover .ic{transform:none}
+  .aw-l:hover,.xl:hover{padding-left:0}
+  /* two notes at once: the achievement stands above the swipe hint */
+  body:has(.sw-hint.in) .ach-toasts{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+  /* and the swipe hint stands above the two buttons it talks about */
+  .sw-hint{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
+.ach-toasts{transition:bottom .25s ease}
+/* process: long lines hang beside their label */
+.st-m{display:grid;gap:8px;margin-top:26px}
+.st-m > div{display:grid;grid-template-columns:5.6em minmax(0,1fr)}
+/* the number and its label start at the top of their column */
+.case-nums div{align-content:start}
 @media(max-width:380px){.bar .sheet{font-size:10.5px!important}}
 @media(max-width:340px){.bar .sheet{font-size:10px!important}}
 /* a phone on its side */
@@ -167,7 +202,7 @@ main h1,main h3.lead{display:flow-root}
   .foot .fcols > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:16px 0 18px;border-top:1px solid var(--ink)}
   .foot .fcols b{grid-column:1 / -1;margin-bottom:6px;font-weight:500}
   .foot .fcols a{width:auto;padding:10px 0;border:0;letter-spacing:.05em;white-space:nowrap}
-  .foot .fcols a.fmail,.foot > .sheet > a[href^="mailto"]{font-size:min(1em,3vw);letter-spacing:0;text-transform:none}
+  .foot .fcols a.fmail,.foot > .sheet > a[href^="mailto"]{font-size:clamp(10.5px,3vw,1em);letter-spacing:0;text-transform:none}
   /* the cases read like an index: name on the left, number on the right; the rest are one tap away */
   .foot .fcols .fc-w a{grid-column:1 / -1;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule)}
   .foot .fcols .fc-w a:nth-of-type(n+7):not(.fc-all){display:none}
@@ -273,3 +308,4 @@ main h1,main h3.lead{display:flow-root}
 
 /* the ink map on a phone: the number stands above the name, which leaves the middle of the screen to the ink */
 @media(max-width:699px){.imap .w .n{display:block}.imap .w{line-height:1.5}}
+@media(max-width:360px){.case-nums .mk{letter-spacing:.01em}}
