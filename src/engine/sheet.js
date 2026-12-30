@@ -360,8 +360,7 @@ export function startSheet(opts){
       var tn = r.querySelector('.t') || r, t = [].slice.call(tn.childNodes).filter(function(n){ return !(n.classList && n.classList.contains('res')); }).map(function(n){ return n.textContent; }).join('').replace(/[✧✦★☆]/g, '').trim(), c = (r.querySelector('.c') || {}).textContent || '';
       return [('0' + (i + 1)).slice(-2), t, r.getAttribute('data-ref') || '', c.replace(/\s+/g, ' ').trim().toUpperCase(), r.getAttribute('data-fact') || '', r.getAttribute('data-case') || '', r];
     });
-    var T = W.length <= 6 ? [[.08,.13],[.40,.07],[.66,.24],[.63,.64],[.34,.83],[.06,.60]] : [[.06,.10],[.33,.04],[.60,.10],[.66,.27],[.64,.45],[.66,.63],[.50,.79],[.24,.80],[.05,.66],[.11,.48],[.05,.29],[.36,.9]];
-    var TM = W.map(function(w, i){ return [i % 2 ? .95 : .05, .07 + i * (.88 / Math.max(1, W.length - 1))]; });
+    var T = W.length <= 6 ? [[.08,.13],[.54,.07],[.66,.24],[.63,.64],[.34,.83],[.06,.60]] : [[.06,.10],[.33,.04],[.60,.10],[.66,.27],[.64,.45],[.66,.63],[.50,.79],[.24,.80],[.05,.66],[.11,.48],[.05,.29],[.36,.9]];
     function layer(top){
       var box = document.createElement('div'); box.className = 'imap mk' + (top ? ' on-red' : '');
       if(top) box.setAttribute('aria-hidden', 'true'); else box.setAttribute('aria-label', 'Selected work, printed by the ink');
@@ -382,10 +381,20 @@ export function startSheet(opts){
     function build(ix, iy){
       var w = stick.clientWidth, h = stick.clientHeight, g = document.documentElement.classList.contains('sf') ? '<g>' : '<g filter="url(#ink)">';
       red.labs.forEach(function(a, i){
-        var TT = w < 700 ? TM : T, lx = TT[i][0] * w, ly = TT[i][1] * h;
-        var aw = Math.max(a.offsetWidth, a.scrollWidth, (a.textContent.length * 3.2)); lx = Math.max(10, Math.min(lx, w - Math.min(aw, 440) - 16)); var right = lx > ix;
+        var lx, ly, right;
+        if(w < 700){
+          /* a phone: the names stand in turn at the left and the right edge, clear of the bar above and of the tag and the section label below, so the ink runs between them */
+          right = i % 2 === 1; lx = right ? w - a.offsetWidth - 16 : 16;
+          ly = 70 + i * (h - 172 - a.offsetHeight) / Math.max(1, W.length - 1);
+        } else {
+          lx = T[i][0] * w; ly = T[i][1] * h;
+          var aw = Math.max(a.offsetWidth, a.scrollWidth, (a.textContent.length * 3.2)); lx = Math.max(10, Math.min(lx, w - Math.min(aw, 440) - 16)); right = lx > ix;
+          /* a name on the left ends before the middle, and none reaches down to the tag at the bottom */
+          if(!right) lx = Math.max(16, Math.min(lx, ix - 24 - a.offsetWidth));
+          ly = Math.min(ly, h - 102 - a.offsetHeight);
+        }
         L2.forEach(function(Ly){ Ly.labs[i].style.left = lx.toFixed(0) + 'px'; Ly.labs[i].style.top = ly.toFixed(0) + 'px'; });
-        var ex = right ? lx - 14 : lx + a.offsetWidth + 14, ey = ly + 10, R = rnd(31 + i * 13);
+        var ex = right ? lx - 14 : lx + a.offsetWidth + 14, ey = ly + (w < 700 ? a.offsetHeight / 2 : 10), R = rnd(31 + i * 13);
         var px = -(ey - iy), py = ex - ix, L = Math.hypot(px, py) || 1; px /= L; py /= L;
         var ph = R() * 6, amp = 8 + R() * 14, pts = [];
         for(var k = 0; k <= 48; k++){

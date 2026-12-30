@@ -264,3 +264,6 @@ main h1,main h3.lead{display:flow-root}
 .eh .cta{flex:1 1 auto;justify-content:center;margin:0;padding:10px 12px;background:none;color:var(--ink-t);cursor:pointer}
 .eh .cta:hover,.eh .cta:focus-visible,.eh .eh-go{background:var(--ink);color:#F5F3EE}
 @media(prefers-reduced-motion:reduce){.eh{animation:none}}
+
+/* the ink map on a phone: the number stands above the name, which leaves the middle of the screen to the ink */
+@media(max-width:699px){.imap .w .n{display:block}.imap .w{line-height:1.5}}
