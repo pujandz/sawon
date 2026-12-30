@@ -246,7 +246,8 @@ export function startSheet(opts){
     }
     document.querySelectorAll('.strike .bolt').forEach(function(svg, k){
       var out = svg.closest('.strike').classList.contains('strike--out');
-      var R = rnd(out ? 977 : 4211), x0 = out ? 41 : 52, y0 = out ? 52 : 47;
+      /* the drop lands in the exact middle: the drawing is cropped to fill the screen, so on a phone a point beside the middle ends up near the edge */
+      var R = rnd(out ? 977 : 4211), x0 = 50, y0 = 50;
       svg.innerHTML = '';
       var mains = [], brs = [];
       /* the drop: falls from the top edge and lands */
